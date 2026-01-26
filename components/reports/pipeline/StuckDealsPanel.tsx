@@ -72,7 +72,7 @@ export function StuckDealsPanel({ opened, onClose, deals }: StuckDealsPanelProps
     >
       <Stack gap="lg">
         <Alert icon={<IconAlertTriangle size={16} />} title="Deals Requiring Attention" color="orange">
-          <Text size="sm">
+          <Text size="sm" style={{ color: '#212529' }}>
             {stuckDeals.length} opportunities are in their current stage longer than 2x the average time. 
             Immediate action needed to prevent deal loss.
           </Text>
@@ -97,22 +97,22 @@ export function StuckDealsPanel({ opened, onClose, deals }: StuckDealsPanelProps
             
             <Stack gap="xs">
               <Group justify="apart">
-                <Text size="sm"><strong>Value:</strong></Text>
+                <Text size="sm" style={{ color: '#212529' }}><strong>Value:</strong></Text>
                 <Text size="sm" fw={600}>${deal.value.toLocaleString()}</Text>
               </Group>
               <Group justify="apart">
-                <Text size="sm"><strong>Stage:</strong></Text>
-                <Text size="sm">{deal.stage}</Text>
+                <Text size="sm" style={{ color: '#212529' }}><strong>Stage:</strong></Text>
+                <Text size="sm" style={{ color: '#212529' }}>{deal.stage}</Text>
               </Group>
               <Group justify="apart">
-                <Text size="sm"><strong>Days in Stage:</strong></Text>
+                <Text size="sm" style={{ color: '#212529' }}><strong>Days in Stage:</strong></Text>
                 <Text size="sm" c="red">{deal.daysInStage} days (avg is {deal.avgDays} days)</Text>
               </Group>
               <Divider />
-              <Text size="sm"><strong>Last Activity:</strong> {deal.lastActivity}</Text>
+              <Text size="sm" style={{ color: '#212529' }}><strong>Last Activity:</strong> {deal.lastActivity}</Text>
               <Text size="sm" c="orange.7"><strong>Issue:</strong> {deal.issue}</Text>
               <Text size="sm" c="blue.7"><strong>Recommended Action:</strong> {deal.action}</Text>
-              <Text size="sm"><strong>Owner:</strong> {deal.owner}</Text>
+              <Text size="sm" style={{ color: '#212529' }}><strong>Owner:</strong> {deal.owner}</Text>
             </Stack>
           </Paper>
         ))}
@@ -127,19 +127,19 @@ export function StuckDealsPanel({ opened, onClose, deals }: StuckDealsPanelProps
           
           <Stack gap="xs">
             <Group justify="apart">
-              <Text size="sm">Velocity:</Text>
+              <Text size="sm" style={{ color: '#212529' }}>Velocity:</Text>
               <Text size="sm" c="green.7" fw={600}>Good (average days per stage within targets)</Text>
             </Group>
             <Group justify="apart">
-              <Text size="sm">Conversion:</Text>
+              <Text size="sm" style={{ color: '#212529' }}>Conversion:</Text>
               <Text size="sm" c="orange.7" fw={600}>Needs Improvement (21% proposal→MOU vs. 30% target)</Text>
             </Group>
             <Group justify="apart">
-              <Text size="sm">Quality:</Text>
+              <Text size="sm" style={{ color: '#212529' }}>Quality:</Text>
               <Text size="sm" c="green.7" fw={600}>Strong (71% high/medium margin deals)</Text>
             </Group>
             <Group justify="apart">
-              <Text size="sm">Coverage:</Text>
+              <Text size="sm" style={{ color: '#212529' }}>Coverage:</Text>
               <Text size="sm" c="green.7" fw={600}>Excellent (3.2x quarterly revenue target)</Text>
             </Group>
           </Stack>

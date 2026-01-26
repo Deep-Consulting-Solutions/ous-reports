@@ -50,7 +50,7 @@ export function CapitalDeployedPanel({ opened, onClose }: CapitalDeployedPanelPr
     >
       <Stack gap="lg">
         <Paper p="md" withBorder style={{ backgroundColor: 'var(--mantine-color-blue-0)' }}>
-          <Text size="sm">
+          <Text size="sm" style={{ color: '#212529' }}>
             Capital deployed in active projects awaiting investor payments or project completion.
           </Text>
         </Paper>
@@ -70,11 +70,11 @@ export function CapitalDeployedPanel({ opened, onClose }: CapitalDeployedPanelPr
             {projects.map((p, idx) => (
               <Table.Tr key={idx}>
                 <Table.Td><Text size="sm" fw={600}>{p.project}</Text></Table.Td>
-                <Table.Td><Text size="sm">{p.stage}</Text></Table.Td>
-                <Table.Td><Text size="sm">${(p.deployed / 1000).toFixed(0)}K</Text></Table.Td>
-                <Table.Td><Text size="sm">${(p.recovery / 1000).toFixed(0)}K</Text></Table.Td>
-                <Table.Td><Text size="sm">{p.days} days</Text></Table.Td>
-                <Table.Td><Text size="xs">{p.status}</Text></Table.Td>
+                <Table.Td><Text size="sm" style={{ color: '#212529' }}>{p.stage}</Text></Table.Td>
+                <Table.Td><Text size="sm" style={{ color: '#212529' }}>${(p.deployed / 1000).toFixed(0)}K</Text></Table.Td>
+                <Table.Td><Text size="sm" style={{ color: '#212529' }}>${(p.recovery / 1000).toFixed(0)}K</Text></Table.Td>
+                <Table.Td><Text size="sm" style={{ color: '#212529' }}>{p.days} days</Text></Table.Td>
+                <Table.Td><Text size="xs" style={{ color: '#212529' }}>{p.status}</Text></Table.Td>
               </Table.Tr>
             ))}
             <Table.Tr style={{ backgroundColor: 'var(--mantine-color-gray-1)' }}>
@@ -92,15 +92,15 @@ export function CapitalDeployedPanel({ opened, onClose }: CapitalDeployedPanelPr
 
         <Stack gap="sm">
           <Group justify="apart">
-            <Text size="sm">🟢 Low Risk:</Text>
+            <Text size="sm" style={{ color: '#212529' }}>🟢 Low Risk:</Text>
             <Text size="sm" fw={600}>$289K (Intel - invoice submitted, investor approved)</Text>
           </Group>
           <Group justify="apart">
-            <Text size="sm">🟡 Medium Risk:</Text>
+            <Text size="sm" style={{ color: '#212529' }}>🟡 Medium Risk:</Text>
             <Text size="sm" fw={600}>$98K (Standard Aero - installation dependent)</Text>
           </Group>
           <Group justify="apart">
-            <Text size="sm">🔴 No Risk:</Text>
+            <Text size="sm" style={{ color: '#212529' }}>🔴 No Risk:</Text>
             <Text size="sm" fw={600}>$101K (Gordon - completion cert submitted)</Text>
           </Group>
         </Stack>
@@ -110,19 +110,19 @@ export function CapitalDeployedPanel({ opened, onClose }: CapitalDeployedPanelPr
         <Paper p="md" withBorder>
           <Stack gap="xs">
             <Group justify="apart">
-              <Text size="sm">Avg days to 50% advance payment:</Text>
+              <Text size="sm" style={{ color: '#212529' }}>Avg days to 50% advance payment:</Text>
               <Text size="sm" fw={600}>8 days</Text>
             </Group>
             <Group justify="apart">
-              <Text size="sm">Avg days to final payment:</Text>
+              <Text size="sm" style={{ color: '#212529' }}>Avg days to final payment:</Text>
               <Text size="sm" fw={600}>12 days</Text>
             </Group>
             <Group justify="apart">
-              <Text size="sm">Most reliable investor:</Text>
+              <Text size="sm" style={{ color: '#212529' }}>Most reliable investor:</Text>
               <Text size="sm" fw={600}>ABC Capital (avg 6 days)</Text>
             </Group>
             <Group justify="apart">
-              <Text size="sm">Slowest investor:</Text>
+              <Text size="sm" style={{ color: '#212529' }}>Slowest investor:</Text>
               <Text size="sm" fw={600}>XYZ Funding (avg 18 days)</Text>
             </Group>
           </Stack>

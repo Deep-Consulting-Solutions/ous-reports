@@ -229,12 +229,12 @@ export default function PipelinePage() {
         <Table>
           <Table.Thead>
             <Table.Tr>
-              <Table.Th>Opportunity</Table.Th>
-              <Table.Th>Stage</Table.Th>
-              <Table.Th style={{ textAlign: 'right' }}>Value</Table.Th>
-              <Table.Th style={{ textAlign: 'right' }}>Weighted Value</Table.Th>
-              <Table.Th>Margin Profile</Table.Th>
-              <Table.Th>Owner</Table.Th>
+              <Table.Th style={{ color: '#212529' }}>Opportunity</Table.Th>
+              <Table.Th style={{ color: '#212529' }}>Stage</Table.Th>
+              <Table.Th style={{ textAlign: 'right', color: '#212529' }}>Value</Table.Th>
+              <Table.Th style={{ textAlign: 'right', color: '#212529' }}>Weighted Value</Table.Th>
+              <Table.Th style={{ color: '#212529' }}>Margin Profile</Table.Th>
+              <Table.Th style={{ color: '#212529' }}>Owner</Table.Th>
             </Table.Tr>
           </Table.Thead>
           <Table.Tbody>

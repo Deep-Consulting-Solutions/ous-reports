@@ -39,25 +39,25 @@ export function ProjectDetailPanelOperational({ opened, onClose, project }: Proj
           <Stack gap="xs">
             <Group gap="xs">
               <IconBuildingFactory size={16} />
-              <Text size="sm"><strong>Customer:</strong> {project.customer}</Text>
+              <Text size="sm" style={{ color: '#212529' }}><strong>Customer:</strong> {project.customer}</Text>
             </Group>
             {isIntelProject && (
               <>
-                <Text size="sm"><strong>Technology:</strong> LED Lighting Retrofit (Manufacturing floor)</Text>
-                <Text size="sm"><strong>Project Value:</strong> $785,000</Text>
-                <Text size="sm"><strong>Upfront Margin:</strong> $195,000 (24.8%)</Text>
+                <Text size="sm" style={{ color: '#212529' }}><strong>Technology:</strong> LED Lighting Retrofit (Manufacturing floor)</Text>
+                <Text size="sm" style={{ color: '#212529' }}><strong>Project Value:</strong> $785,000</Text>
+                <Text size="sm" style={{ color: '#212529' }}><strong>Upfront Margin:</strong> $195,000 (24.8%)</Text>
               </>
             )}
             <Group gap="xs">
               <IconUser size={16} />
-              <Text size="sm"><strong>Project Manager:</strong> {project.projectManager}</Text>
+              <Text size="sm" style={{ color: '#212529' }}><strong>Project Manager:</strong> {project.projectManager}</Text>
             </Group>
           </Stack>
         </Paper>
 
         {project.health !== 'On Track' && (
           <Alert icon={<IconAlertTriangle size={16} />} title="Status Alert" color="red">
-            <Text size="sm">
+            <Text size="sm" style={{ color: '#212529' }}>
               This project is <strong>{project.health.toUpperCase()}</strong> and requires immediate attention.
             </Text>
           </Alert>
@@ -97,9 +97,9 @@ export function ProjectDetailPanelOperational({ opened, onClose, project }: Proj
             
             <Paper p="md" withBorder>
               <Stack gap="xs">
-                <Text size="sm">• Installation start date pushed from <strong>Jan 20 → Feb 3</strong></Text>
-                <Text size="sm">• Project completion pushed from <strong>Feb 10 → Feb 24</strong></Text>
-                <Text size="sm">• Final payment delayed by <strong>~14 days</strong></Text>
+                <Text size="sm" style={{ color: '#212529' }}>• Installation start date pushed from <strong>Jan 20 → Feb 3</strong></Text>
+                <Text size="sm" style={{ color: '#212529' }}>• Project completion pushed from <strong>Feb 10 → Feb 24</strong></Text>
+                <Text size="sm" style={{ color: '#212529' }}>• Final payment delayed by <strong>~14 days</strong></Text>
                 <Text size="sm" fw={600} c="red">• Cash flow impact: <strong>$392,500 delayed by 2 weeks</strong></Text>
               </Stack>
             </Paper>
@@ -109,13 +109,13 @@ export function ProjectDetailPanelOperational({ opened, onClose, project }: Proj
             <Paper p="md" withBorder>
               <Stack gap="xs">
                 <Group gap="xs">
-                  <Text size="sm"><strong>Vendor:</strong> Cree Lighting Solutions</Text>
+                  <Text size="sm" style={{ color: '#212529' }}><strong>Vendor:</strong> Cree Lighting Solutions</Text>
                 </Group>
-                <Text size="sm"><strong>Issue:</strong> Manufacturing facility experienced supply chain delay on driver components</Text>
-                <Text size="sm"><strong>Communication:</strong> Vendor notified us 1/8, providing weekly updates</Text>
-                <Text size="sm"><strong>Customer Impact:</strong> Customer notified 1/9, accepted revised timeline</Text>
-                <Text size="sm"><strong>New Expected Delivery:</strong> January 29, 2026 (per vendor)</Text>
-                <Text size="sm"><strong>Days Overdue:</strong> 7 days from original date</Text>
+                <Text size="sm" style={{ color: '#212529' }}><strong>Issue:</strong> Manufacturing facility experienced supply chain delay on driver components</Text>
+                <Text size="sm" style={{ color: '#212529' }}><strong>Communication:</strong> Vendor notified us 1/8, providing weekly updates</Text>
+                <Text size="sm" style={{ color: '#212529' }}><strong>Customer Impact:</strong> Customer notified 1/9, accepted revised timeline</Text>
+                <Text size="sm" style={{ color: '#212529' }}><strong>New Expected Delivery:</strong> January 29, 2026 (per vendor)</Text>
+                <Text size="sm" style={{ color: '#212529' }}><strong>Days Overdue:</strong> 7 days from original date</Text>
               </Stack>
             </Paper>
 
@@ -145,13 +145,13 @@ export function ProjectDetailPanelOperational({ opened, onClose, project }: Proj
 
             <Paper p="md" withBorder>
               <Stack gap="xs">
-                <Text size="sm"><strong>Contractor:</strong> Midwest Electrical Services</Text>
+                <Text size="sm" style={{ color: '#212529' }}><strong>Contractor:</strong> Midwest Electrical Services</Text>
                 <Group gap="xs">
                   <IconPhone size={16} />
-                  <Text size="sm"><strong>Contact:</strong> John Smith (555-0123)</Text>
+                  <Text size="sm" style={{ color: '#212529' }}><strong>Contact:</strong> John Smith (555-0123)</Text>
                 </Group>
-                <Text size="sm"><strong>Availability:</strong> Confirmed for Feb 3-7 installation window</Text>
-                <Text size="sm"><strong>Backup Plan:</strong> Secondary crew available if further delays</Text>
+                <Text size="sm" style={{ color: '#212529' }}><strong>Availability:</strong> Confirmed for Feb 3-7 installation window</Text>
+                <Text size="sm" style={{ color: '#212529' }}><strong>Backup Plan:</strong> Secondary crew available if further delays</Text>
               </Stack>
             </Paper>
 
@@ -198,15 +198,15 @@ export function ProjectDetailPanelOperational({ opened, onClose, project }: Proj
               <Stack gap="xs">
                 <Group gap="xs">
                   <IconCheck size={16} color="green" />
-                  <Text size="sm"><strong>Contract Signed:</strong> Nov 28, 2025</Text>
+                  <Text size="sm" style={{ color: '#212529' }}><strong>Contract Signed:</strong> Nov 28, 2025</Text>
                 </Group>
                 <Group gap="xs">
                   <IconCheck size={16} color="green" />
-                  <Text size="sm"><strong>50% Advance Received:</strong> Dec 5, 2025 ($392,500)</Text>
+                  <Text size="sm" style={{ color: '#212529' }}><strong>50% Advance Received:</strong> Dec 5, 2025 ($392,500)</Text>
                 </Group>
                 <Group gap="xs">
                   <IconCheck size={16} color="green" />
-                  <Text size="sm"><strong>Equipment Ordered:</strong> Dec 12, 2025</Text>
+                  <Text size="sm" style={{ color: '#212529' }}><strong>Equipment Ordered:</strong> Dec 12, 2025</Text>
                 </Group>
                 <Group gap="xs">
                   <IconAlertTriangle size={16} color="red" />
@@ -231,10 +231,10 @@ export function ProjectDetailPanelOperational({ opened, onClose, project }: Proj
 
             <Paper p="md" withBorder style={{ backgroundColor: 'var(--mantine-color-green-0)' }}>
               <Stack gap="xs">
-                <Text size="sm"><strong>Customer Contact:</strong> Jennifer Lee, Facilities Director</Text>
-                <Text size="sm"><strong>Last Communication:</strong> 1/16/26 (weekly update provided)</Text>
-                <Text size="sm"><strong>Customer Response:</strong> Understanding, no concerns raised</Text>
-                <Text size="sm"><strong>Relationship Health:</strong> 🟢 Good</Text>
+                <Text size="sm" style={{ color: '#212529' }}><strong>Customer Contact:</strong> Jennifer Lee, Facilities Director</Text>
+                <Text size="sm" style={{ color: '#212529' }}><strong>Last Communication:</strong> 1/16/26 (weekly update provided)</Text>
+                <Text size="sm" style={{ color: '#212529' }}><strong>Customer Response:</strong> Understanding, no concerns raised</Text>
+                <Text size="sm" style={{ color: '#212529' }}><strong>Relationship Health:</strong> 🟢 Good</Text>
               </Stack>
             </Paper>
 
@@ -243,12 +243,12 @@ export function ProjectDetailPanelOperational({ opened, onClose, project }: Proj
             <Paper p="md" withBorder>
               <Stack gap="xs">
                 <Group justify="apart">
-                  <Text size="sm"><strong>Priority Level:</strong></Text>
+                  <Text size="sm" style={{ color: '#212529' }}><strong>Priority Level:</strong></Text>
                   <Badge color="yellow">Medium</Badge>
                 </Group>
-                <Text size="sm"><strong>Reason:</strong> Customer satisfied, vendor proactive</Text>
-                <Text size="sm"><strong>Executive Attention Needed:</strong> No</Text>
-                <Text size="sm"><strong>Special Actions Required:</strong> Continue weekly updates to customer</Text>
+                <Text size="sm" style={{ color: '#212529' }}><strong>Reason:</strong> Customer satisfied, vendor proactive</Text>
+                <Text size="sm" style={{ color: '#212529' }}><strong>Executive Attention Needed:</strong> No</Text>
+                <Text size="sm" style={{ color: '#212529' }}><strong>Special Actions Required:</strong> Continue weekly updates to customer</Text>
               </Stack>
             </Paper>
 
@@ -282,10 +282,10 @@ export function ProjectDetailPanelOperational({ opened, onClose, project }: Proj
             <Divider label="Blocker Details" labelPosition="center" />
             <Paper p="md" withBorder style={{ backgroundColor: 'var(--mantine-color-red-0)' }}>
               <Stack gap="xs">
-                <Text size="sm"><strong>Type:</strong> {project.blockerDetails.type}</Text>
-                <Text size="sm"><strong>Description:</strong> {project.blockerDetails.description}</Text>
-                <Text size="sm"><strong>Owner:</strong> {project.blockerDetails.owner}</Text>
-                <Text size="sm"><strong>Expected Resolution:</strong> {new Date(project.blockerDetails.expectedResolution).toLocaleDateString()}</Text>
+                <Text size="sm" style={{ color: '#212529' }}><strong>Type:</strong> {project.blockerDetails.type}</Text>
+                <Text size="sm" style={{ color: '#212529' }}><strong>Description:</strong> {project.blockerDetails.description}</Text>
+                <Text size="sm" style={{ color: '#212529' }}><strong>Owner:</strong> {project.blockerDetails.owner}</Text>
+                <Text size="sm" style={{ color: '#212529' }}><strong>Expected Resolution:</strong> {new Date(project.blockerDetails.expectedResolution).toLocaleDateString()}</Text>
               </Stack>
             </Paper>
           </>

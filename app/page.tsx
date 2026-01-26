@@ -97,7 +97,7 @@ export default function HomePage() {
                     {report.metrics.map((metric, idx) => (
                       <div key={idx}>
                         <Text size="xs" style={{ color: '#212529' }}>{metric.split(' ')[0]}</Text>
-                        <Text size="sm" fw={600}>{metric.split(' ').slice(1).join(' ')}</Text>
+                        <Text size="sm" fw={600} style={{ color: '#212529' }}>{metric.split(' ').slice(1).join(' ')}</Text>
                       </div>
                     ))}
                   </Group>
@@ -109,7 +109,7 @@ export default function HomePage() {
 
         <Paper p="xl" withBorder style={{ backgroundColor: 'var(--mantine-color-blue-0)' }}>
           <Title order={3} mb="md">About This Dashboard</Title>
-          <Text size="sm">
+          <Text size="sm" style={{ color: '#212529' }}>
             This dashboard addresses critical reporting gaps identified in OUS operations. Each report provides
             actionable insights into different aspects of the Energy-as-a-Service business model, from project
             profitability to cash flow forecasting. Click any report above to explore detailed metrics and

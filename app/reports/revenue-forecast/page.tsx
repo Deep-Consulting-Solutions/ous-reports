@@ -250,12 +250,12 @@ export default function RevenueForecastPage() {
         <Table>
           <Table.Thead>
             <Table.Tr>
-              <Table.Th>Project</Table.Th>
-              <Table.Th>Customer</Table.Th>
-              <Table.Th style={{ textAlign: 'right' }}>Monthly Revenue</Table.Th>
-              <Table.Th style={{ textAlign: 'right' }}>Months Remaining</Table.Th>
-              <Table.Th style={{ textAlign: 'right' }}>Lifetime Value</Table.Th>
-              <Table.Th>Renewal Probability</Table.Th>
+              <Table.Th style={{ color: '#212529' }}>Project</Table.Th>
+              <Table.Th style={{ color: '#212529' }}>Customer</Table.Th>
+              <Table.Th style={{ textAlign: 'right', color: '#212529' }}>Monthly Revenue</Table.Th>
+              <Table.Th style={{ textAlign: 'right', color: '#212529' }}>Months Remaining</Table.Th>
+              <Table.Th style={{ textAlign: 'right', color: '#212529' }}>Lifetime Value</Table.Th>
+              <Table.Th style={{ color: '#212529' }}>Renewal Probability</Table.Th>
             </Table.Tr>
           </Table.Thead>
           <Table.Tbody>

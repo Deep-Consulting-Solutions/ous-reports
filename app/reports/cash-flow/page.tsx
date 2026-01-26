@@ -150,12 +150,12 @@ export default function CashFlowPage() {
         <Table>
           <Table.Thead>
             <Table.Tr>
-              <Table.Th>Date</Table.Th>
-              <Table.Th>Type</Table.Th>
-              <Table.Th>Project</Table.Th>
-              <Table.Th>Category</Table.Th>
-              <Table.Th style={{ textAlign: 'right' }}>Amount</Table.Th>
-              <Table.Th>Status</Table.Th>
+              <Table.Th style={{ color: '#212529' }}>Date</Table.Th>
+              <Table.Th style={{ color: '#212529' }}>Type</Table.Th>
+              <Table.Th style={{ color: '#212529' }}>Project</Table.Th>
+              <Table.Th style={{ color: '#212529' }}>Category</Table.Th>
+              <Table.Th style={{ textAlign: 'right', color: '#212529' }}>Amount</Table.Th>
+              <Table.Th style={{ color: '#212529' }}>Status</Table.Th>
             </Table.Tr>
           </Table.Thead>
           <Table.Tbody>

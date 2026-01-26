@@ -41,22 +41,22 @@ export function ProjectDetailPanel({ opened, onClose, project }: ProjectDetailPa
           <Stack gap="xs">
             <Group gap="xs">
               <IconBuildingFactory size={16} />
-              <Text size="sm"><strong>Customer:</strong> {project.customer}</Text>
+              <Text size="sm" style={{ color: '#212529' }}><strong>Customer:</strong> {project.customer}</Text>
             </Group>
             <Group gap="xs">
               <IconCurrencyDollar size={16} />
-              <Text size="sm"><strong>Project Value:</strong> ${project.projectValue.toLocaleString()}</Text>
+              <Text size="sm" style={{ color: '#212529' }}><strong>Project Value:</strong> ${project.projectValue.toLocaleString()}</Text>
             </Group>
             <Group gap="xs">
               <IconUser size={16} />
-              <Text size="sm"><strong>Project Manager:</strong> {project.projectManager}</Text>
+              <Text size="sm" style={{ color: '#212529' }}><strong>Project Manager:</strong> {project.projectManager}</Text>
             </Group>
-            <Text size="sm"><strong>Technology:</strong> {project.technology}</Text>
-            <Text size="sm"><strong>Channel:</strong> {project.channel}</Text>
+            <Text size="sm" style={{ color: '#212529' }}><strong>Technology:</strong> {project.technology}</Text>
+            <Text size="sm" style={{ color: '#212529' }}><strong>Channel:</strong> {project.channel}</Text>
             {project.completedDate && (
               <Group gap="xs">
                 <IconCalendar size={16} />
-                <Text size="sm"><strong>Completed:</strong> {new Date(project.completedDate).toLocaleDateString()}</Text>
+                <Text size="sm" style={{ color: '#212529' }}><strong>Completed:</strong> {new Date(project.completedDate).toLocaleDateString()}</Text>
               </Group>
             )}
           </Stack>
@@ -120,15 +120,15 @@ export function ProjectDetailPanel({ opened, onClose, project }: ProjectDetailPa
           <Text fw={600} mb="md">Recurring Revenue Stream</Text>
           <Stack gap="xs">
             <Group justify="apart">
-              <Text size="sm">Monthly Maintenance Fee:</Text>
+              <Text size="sm" style={{ color: '#212529' }}>Monthly Maintenance Fee:</Text>
               <Text size="sm" fw={600}>${project.maintenanceMonthly.toLocaleString()}</Text>
             </Group>
             <Group justify="apart">
-              <Text size="sm">Service Term:</Text>
+              <Text size="sm" style={{ color: '#212529' }}>Service Term:</Text>
               <Text size="sm" fw={600}>{project.serviceTerm} months ({Math.round(project.serviceTerm / 12)} years)</Text>
             </Group>
             <Group justify="apart">
-              <Text size="sm">Total Maintenance Revenue:</Text>
+              <Text size="sm" style={{ color: '#212529' }}>Total Maintenance Revenue:</Text>
               <Text size="sm" fw={600}>${maintenanceRevenue.toLocaleString()}</Text>
             </Group>
             <Group justify="apart">

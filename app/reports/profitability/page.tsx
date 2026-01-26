@@ -268,13 +268,13 @@ export default function ProfitabilityPage() {
         <Table>
           <Table.Thead>
             <Table.Tr>
-              <Table.Th>Project</Table.Th>
-              <Table.Th>Customer</Table.Th>
-              <Table.Th>Technology</Table.Th>
-              <Table.Th style={{ textAlign: 'right' }}>Project Value</Table.Th>
-              <Table.Th style={{ textAlign: 'right' }}>Upfront Margin</Table.Th>
-              <Table.Th style={{ textAlign: 'right' }}>Margin %</Table.Th>
-              <Table.Th style={{ textAlign: 'right' }}>Lifetime Value</Table.Th>
+              <Table.Th style={{ color: '#212529' }}>Project</Table.Th>
+              <Table.Th style={{ color: '#212529' }}>Customer</Table.Th>
+              <Table.Th style={{ color: '#212529' }}>Technology</Table.Th>
+              <Table.Th style={{ textAlign: 'right', color: '#212529' }}>Project Value</Table.Th>
+              <Table.Th style={{ textAlign: 'right', color: '#212529' }}>Upfront Margin</Table.Th>
+              <Table.Th style={{ textAlign: 'right', color: '#212529' }}>Margin %</Table.Th>
+              <Table.Th style={{ textAlign: 'right', color: '#212529' }}>Lifetime Value</Table.Th>
             </Table.Tr>
           </Table.Thead>
           <Table.Tbody>

@@ -193,14 +193,14 @@ export default function ProjectsPage() {
         <Table highlightOnHover>
           <Table.Thead>
             <Table.Tr>
-              <Table.Th>Status</Table.Th>
-              <Table.Th>Project</Table.Th>
-              <Table.Th>Customer</Table.Th>
-              <Table.Th>PM</Table.Th>
-              <Table.Th>Stage</Table.Th>
-              <Table.Th>Days in Stage</Table.Th>
-              <Table.Th>Next Milestone</Table.Th>
-              <Table.Th>Date</Table.Th>
+              <Table.Th style={{ color: '#212529' }}>Status</Table.Th>
+              <Table.Th style={{ color: '#212529' }}>Project</Table.Th>
+              <Table.Th style={{ color: '#212529' }}>Customer</Table.Th>
+              <Table.Th style={{ color: '#212529' }}>PM</Table.Th>
+              <Table.Th style={{ color: '#212529' }}>Stage</Table.Th>
+              <Table.Th style={{ color: '#212529' }}>Days in Stage</Table.Th>
+              <Table.Th style={{ color: '#212529' }}>Next Milestone</Table.Th>
+              <Table.Th style={{ color: '#212529' }}>Date</Table.Th>
             </Table.Tr>
           </Table.Thead>
           <Table.Tbody>
@@ -235,23 +235,23 @@ export default function ProjectsPage() {
                     </Badge>
                   </Table.Td>
                   <Table.Td>
-                    <Text size="sm" fw={project.health !== 'On Track' ? 600 : 400}>
+                    <Text size="sm" fw={project.health !== 'On Track' ? 600 : 400} style={{ color: '#212529' }}>
                       {project.name}
                     </Text>
                   </Table.Td>
-                  <Table.Td><Text size="sm">{project.customer}</Text></Table.Td>
-                  <Table.Td><Text size="sm">{project.projectManager.split(' ')[0]}</Text></Table.Td>
-                  <Table.Td><Text size="sm">{project.stage}</Text></Table.Td>
+                  <Table.Td><Text size="sm" style={{ color: '#212529' }}>{project.customer}</Text></Table.Td>
+                  <Table.Td><Text size="sm" style={{ color: '#212529' }}>{project.projectManager.split(' ')[0]}</Text></Table.Td>
+                  <Table.Td><Text size="sm" style={{ color: '#212529' }}>{project.stage}</Text></Table.Td>
                   <Table.Td>
-                    <Text size="sm" c={project.daysInStage > 30 ? 'red' : 'gray.9'}>
+                    <Text size="sm" style={{ color: project.daysInStage > 30 ? 'red' : '#212529' }}>
                       {project.daysInStage} days
                     </Text>
                   </Table.Td>
-                  <Table.Td><Text size="sm">{project.nextMilestone}</Text></Table.Td>
+                  <Table.Td><Text size="sm" style={{ color: '#212529' }}>{project.nextMilestone}</Text></Table.Td>
                   <Table.Td>
                     <Text 
                       size="sm" 
-                      c={isOverdue ? 'red' : 'gray.9'}
+                      style={{ color: isOverdue ? 'red' : '#212529' }}
                       fw={isOverdue ? 600 : 400}
                     >
                       {isOverdue ? 'OVERDUE ' : ''}

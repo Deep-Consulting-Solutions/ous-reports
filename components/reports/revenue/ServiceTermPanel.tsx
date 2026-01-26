@@ -25,7 +25,7 @@ export function ServiceTermPanel({ opened, onClose, contracts }: ServiceTermPane
     >
       <Stack gap="lg">
         <Alert icon={<IconAlertCircle size={16} />} title="Revenue at Risk" color="orange">
-          <Text size="sm">
+          <Text size="sm" style={{ color: '#212529' }}>
             {contracts.length} contracts ending in next 24 months representing <strong>${totalMonthlyRevenue.toLocaleString()}/month</strong> in recurring revenue.
           </Text>
         </Alert>
@@ -39,26 +39,26 @@ export function ServiceTermPanel({ opened, onClose, contracts }: ServiceTermPane
           <Stack gap="xs">
             <Group gap="xs">
               <IconBuildingFactory size={16} />
-              <Text size="sm"><strong>Customer:</strong> Acme Manufacturing Corp</Text>
+              <Text size="sm" style={{ color: '#212529' }}><strong>Customer:</strong> Acme Manufacturing Corp</Text>
             </Group>
             <Group justify="apart">
-              <Text size="sm">Current Monthly Revenue:</Text>
+              <Text size="sm" style={{ color: '#212529' }}>Current Monthly Revenue:</Text>
               <Text size="sm" fw={600}>$1,850</Text>
             </Group>
             <Group justify="apart">
-              <Text size="sm">Service End Date:</Text>
-              <Text size="sm">March 2027</Text>
+              <Text size="sm" style={{ color: '#212529' }}>Service End Date:</Text>
+              <Text size="sm" style={{ color: '#212529' }}>March 2027</Text>
             </Group>
             <Group justify="apart">
-              <Text size="sm">Months Remaining:</Text>
-              <Text size="sm">14 months</Text>
+              <Text size="sm" style={{ color: '#212529' }}>Months Remaining:</Text>
+              <Text size="sm" style={{ color: '#212529' }}>14 months</Text>
             </Group>
             <Group justify="apart">
-              <Text size="sm">Lifetime Value Remaining:</Text>
+              <Text size="sm" style={{ color: '#212529' }}>Lifetime Value Remaining:</Text>
               <Text size="sm" fw={600} c="green.7">$25,900</Text>
             </Group>
             <Divider />
-            <Text size="sm"><strong>Renewal Opportunity:</strong> High (customer satisfaction 9/10)</Text>
+            <Text size="sm" style={{ color: '#212529' }}><strong>Renewal Opportunity:</strong> High (customer satisfaction 9/10)</Text>
             <Text size="sm" c="blue"><strong>Recommended Action:</strong> Contact customer 6 months prior (Sept 2026) about upgrade opportunities</Text>
           </Stack>
         </Paper>
@@ -72,22 +72,22 @@ export function ServiceTermPanel({ opened, onClose, contracts }: ServiceTermPane
           <Stack gap="xs">
             <Group gap="xs">
               <IconBuildingFactory size={16} />
-              <Text size="sm"><strong>Customer:</strong> Parkside Logistics LLC</Text>
+              <Text size="sm" style={{ color: '#212529' }}><strong>Customer:</strong> Parkside Logistics LLC</Text>
             </Group>
             <Group justify="apart">
-              <Text size="sm">Current Monthly Revenue:</Text>
+              <Text size="sm" style={{ color: '#212529' }}>Current Monthly Revenue:</Text>
               <Text size="sm" fw={600}>$3,200</Text>
             </Group>
             <Group justify="apart">
-              <Text size="sm">Service End Date:</Text>
-              <Text size="sm">August 2026</Text>
+              <Text size="sm" style={{ color: '#212529' }}>Service End Date:</Text>
+              <Text size="sm" style={{ color: '#212529' }}>August 2026</Text>
             </Group>
             <Group justify="apart">
-              <Text size="sm">Months Remaining:</Text>
+              <Text size="sm" style={{ color: '#212529' }}>Months Remaining:</Text>
               <Text size="sm" c="orange.7">7 months</Text>
             </Group>
             <Group justify="apart">
-              <Text size="sm">Lifetime Value Remaining:</Text>
+              <Text size="sm" style={{ color: '#212529' }}>Lifetime Value Remaining:</Text>
               <Text size="sm" fw={600}>$22,400</Text>
             </Group>
             <Divider />
@@ -105,22 +105,22 @@ export function ServiceTermPanel({ opened, onClose, contracts }: ServiceTermPane
           <Stack gap="xs">
             <Group gap="xs">
               <IconBuildingFactory size={16} />
-              <Text size="sm"><strong>Customer:</strong> Standard Aero</Text>
+              <Text size="sm" style={{ color: '#212529' }}><strong>Customer:</strong> Standard Aero</Text>
             </Group>
             <Group justify="apart">
-              <Text size="sm">Current Monthly Revenue:</Text>
+              <Text size="sm" style={{ color: '#212529' }}>Current Monthly Revenue:</Text>
               <Text size="sm" fw={600}>$5,400</Text>
             </Group>
             <Group justify="apart">
-              <Text size="sm">Service End Date:</Text>
-              <Text size="sm">January 2027</Text>
+              <Text size="sm" style={{ color: '#212529' }}>Service End Date:</Text>
+              <Text size="sm" style={{ color: '#212529' }}>January 2027</Text>
             </Group>
             <Group justify="apart">
-              <Text size="sm">Months Remaining:</Text>
-              <Text size="sm">12 months</Text>
+              <Text size="sm" style={{ color: '#212529' }}>Months Remaining:</Text>
+              <Text size="sm" style={{ color: '#212529' }}>12 months</Text>
             </Group>
             <Group justify="apart">
-              <Text size="sm">Lifetime Value Remaining:</Text>
+              <Text size="sm" style={{ color: '#212529' }}>Lifetime Value Remaining:</Text>
               <Text size="sm" fw={600} c="green.7">$64,800</Text>
             </Group>
             <Divider />
