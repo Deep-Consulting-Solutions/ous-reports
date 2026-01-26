@@ -74,7 +74,7 @@ export function ProjectDetailPanelOperational({ opened, onClose, project }: Proj
             </Group>
             <Group justify="apart">
               <Text fw={600}>Days in Stage:</Text>
-              <Text c={project.daysInStage > 30 ? 'red' : 'gray.7'}>{project.daysInStage} days</Text>
+              <Text c={project.daysInStage > 30 ? 'red' : 'gray.9'}>{project.daysInStage} days</Text>
             </Group>
             <Group justify="apart">
               <Text fw={600}>Next Milestone:</Text>
@@ -82,7 +82,7 @@ export function ProjectDetailPanelOperational({ opened, onClose, project }: Proj
             </Group>
             <Group justify="apart">
               <Text fw={600}>Milestone Date:</Text>
-              <Text c={new Date(project.nextMilestoneDate) < new Date() ? 'red' : 'gray.7'}>
+              <Text c={new Date(project.nextMilestoneDate) < new Date() ? 'red' : 'gray.9'}>
                 {new Date(project.nextMilestoneDate).toLocaleDateString()}
                 {new Date(project.nextMilestoneDate) < new Date() && ' (OVERDUE)'}
               </Text>

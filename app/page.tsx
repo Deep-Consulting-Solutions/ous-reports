@@ -85,7 +85,7 @@ export default function HomePage() {
                 <Stack gap="md">
                   <Group justify="space-between">
                     <Icon size={40} style={{ color: `var(--mantine-color-${report.color}-6)` }} />
-                    <IconArrowRight size={24} style={{ color: 'var(--mantine-color-dimmed)' }} />
+                    <IconArrowRight size={24} style={{ color: 'var(--mantine-color-gray-9)' }} />
                   </Group>
                   
                   <div>

@@ -243,7 +243,7 @@ export default function ProjectsPage() {
                   <Table.Td><Text size="sm">{project.projectManager.split(' ')[0]}</Text></Table.Td>
                   <Table.Td><Text size="sm">{project.stage}</Text></Table.Td>
                   <Table.Td>
-                    <Text size="sm" c={project.daysInStage > 30 ? 'red' : 'dimmed'}>
+                    <Text size="sm" c={project.daysInStage > 30 ? 'red' : 'gray.9'}>
                       {project.daysInStage} days
                     </Text>
                   </Table.Td>
@@ -251,7 +251,7 @@ export default function ProjectsPage() {
                   <Table.Td>
                     <Text 
                       size="sm" 
-                      c={isOverdue ? 'red' : 'dimmed'}
+                      c={isOverdue ? 'red' : 'gray.9'}
                       fw={isOverdue ? 600 : 400}
                     >
                       {isOverdue ? 'OVERDUE ' : ''}
