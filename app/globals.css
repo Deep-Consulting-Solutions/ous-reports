@@ -4,6 +4,12 @@
   --background: #ffffff;
   --foreground: #171717;
   --sidebar-width: 240px;
+  
+  /* Force Mantine grey colors to be dark and readable */
+  --mantine-color-gray-9: #212529 !important;
+  --mantine-color-gray-8: #343a40 !important;
+  --mantine-color-gray-7: #495057 !important;
+  --mantine-color-dimmed: #212529 !important;
 }
 
 @theme inline {
