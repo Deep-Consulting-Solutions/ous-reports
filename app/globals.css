@@ -74,6 +74,19 @@
   color: #212529 !important;
 }
 
+/* Force navigation icons to be dark */
+.mantine-NavLink-section svg {
+  color: #212529 !important;
+}
+
+.mantine-NavLink-root:not([data-active="true"]) svg {
+  color: #212529 !important;
+}
+
+.mantine-NavLink-root[data-active="true"] svg {
+  color: #ffffff !important;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -90,8 +103,21 @@
 
 body {
   background: var(--background);
-  color: var(--foreground);
+  color: #212529;
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Nuclear option - force ALL text to be dark unless specifically overridden */
+* {
+  color: inherit;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #212529 !important;
+}
+
+p, span, div, label, a {
+  color: inherit;
 }
 
 .kpi-card-hover:hover {
