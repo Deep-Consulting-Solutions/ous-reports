@@ -18,6 +18,11 @@
   color: #212529 !important;
 }
 
+/* Force all Mantine titles to be dark */
+.mantine-Title-root {
+  color: #212529 !important;
+}
+
 /* Fix Mantine Select and Input placeholders */
 .mantine-Select-input::placeholder,
 .mantine-MultiSelect-input::placeholder,
@@ -33,6 +38,19 @@
 
 .recharts-cartesian-axis-tick-value {
   fill: #212529 !important;
+}
+
+.recharts-legend-item-text {
+  color: #212529 !important;
+}
+
+/* Fix Mantine NavLink text */
+.mantine-NavLink-label {
+  color: #212529 !important;
+}
+
+.mantine-NavLink-root[data-active="true"] .mantine-NavLink-label {
+  color: #ffffff !important;
 }
 
 @theme inline {
