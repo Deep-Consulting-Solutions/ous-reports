@@ -44,13 +44,34 @@
   color: #212529 !important;
 }
 
-/* Fix Mantine NavLink text */
+/* Fix Mantine NavLink text - comprehensive rules */
 .mantine-NavLink-label {
   color: #212529 !important;
 }
 
+.mantine-NavLink-root {
+  color: #212529 !important;
+}
+
+.mantine-NavLink-root .mantine-NavLink-label {
+  color: #212529 !important;
+}
+
+.mantine-NavLink-root[data-active="false"] .mantine-NavLink-label {
+  color: #212529 !important;
+}
+
+.mantine-NavLink-root[data-active="true"] {
+  color: #ffffff !important;
+}
+
 .mantine-NavLink-root[data-active="true"] .mantine-NavLink-label {
   color: #ffffff !important;
+}
+
+/* Also force all nav link children to be dark */
+.mantine-NavLink-root:not([data-active="true"]) * {
+  color: #212529 !important;
 }
 
 @theme inline {
