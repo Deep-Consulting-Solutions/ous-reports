@@ -1,65 +1,122 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import { Container, Title, Text, SimpleGrid, Paper, Stack, Group } from '@mantine/core';
+import { 
+  IconChartBar, 
+  IconCalendarDollar, 
+  IconCash, 
+  IconChartPie, 
+  IconChecklist,
+  IconArrowRight
+} from '@tabler/icons-react';
+import Link from 'next/link';
+
+const reports = [
+  {
+    href: '/reports/profitability',
+    title: 'Project Profitability',
+    description: 'Track upfront margins and lifetime value across all projects',
+    icon: IconChartBar,
+    color: 'blue',
+    metrics: ['$1.4M Total Margin', '26.3% Avg Margin', '8 Projects YTD'],
+  },
+  {
+    href: '/reports/revenue-forecast',
+    title: 'Revenue Forecast',
+    description: 'Model and forecast 2-20 year residual revenue streams',
+    icon: IconCalendarDollar,
+    color: 'green',
+    metrics: ['$47.8K MRR', '$4.2M Lifetime Value', '12 Active Projects'],
+  },
+  {
+    href: '/reports/cash-flow',
+    title: 'Cash Flow Forecasting',
+    description: 'Predict cash needs and investor payment timing',
+    icon: IconCash,
+    color: 'teal',
+    metrics: ['$289K Current Cash', '$387K Deployed', '$542K Expected'],
+  },
+  {
+    href: '/reports/pipeline',
+    title: 'Sales Pipeline Quality',
+    description: 'Weighted pipeline value and conversion analysis',
+    icon: IconChartPie,
+    color: 'violet',
+    metrics: ['$2.4M Gross Pipeline', '$876K Weighted', '23 Opportunities'],
+  },
+  {
+    href: '/reports/projects',
+    title: 'Project Status',
+    description: 'Real-time project execution tracking and issue management',
+    icon: IconChecklist,
+    color: 'orange',
+    metrics: ['11 Active Projects', '7 On Track', '3 Delayed'],
+  },
+];
+
+export default function HomePage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <Container fluid>
+      <Stack gap="xl" py="xl">
+        <div>
+          <Title order={1}>OUS Reports Dashboard</Title>
+          <Text size="lg" c="dimmed" mt="xs">
+            Business Intelligence for Energy-as-a-Service Operations
+          </Text>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+
+        <SimpleGrid cols={2} spacing="lg">
+          {reports.map((report) => {
+            const Icon = report.icon;
+            return (
+              <Paper
+                key={report.href}
+                p="xl"
+                withBorder
+                component={Link}
+                href={report.href}
+                style={{
+                  cursor: 'pointer',
+                  textDecoration: 'none',
+                  color: 'inherit',
+                  transition: 'all 0.2s',
+                }}
+              >
+                <Stack gap="md">
+                  <Group justify="space-between">
+                    <Icon size={40} style={{ color: `var(--mantine-color-${report.color}-6)` }} />
+                    <IconArrowRight size={24} style={{ color: 'var(--mantine-color-dimmed)' }} />
+                  </Group>
+                  
+                  <div>
+                    <Title order={3} mb="xs">{report.title}</Title>
+                    <Text size="sm" c="dimmed">{report.description}</Text>
+                  </div>
+                  
+                  <Group gap="lg">
+                    {report.metrics.map((metric, idx) => (
+                      <div key={idx}>
+                        <Text size="xs" c="dimmed">{metric.split(' ')[0]}</Text>
+                        <Text size="sm" fw={600}>{metric.split(' ').slice(1).join(' ')}</Text>
+                      </div>
+                    ))}
+                  </Group>
+                </Stack>
+              </Paper>
+            );
+          })}
+        </SimpleGrid>
+
+        <Paper p="xl" withBorder style={{ backgroundColor: 'var(--mantine-color-blue-0)' }}>
+          <Title order={3} mb="md">About This Dashboard</Title>
+          <Text size="sm">
+            This dashboard addresses critical reporting gaps identified in OUS operations. Each report provides
+            actionable insights into different aspects of the Energy-as-a-Service business model, from project
+            profitability to cash flow forecasting. Click any report above to explore detailed metrics and
+            interactive visualizations.
+          </Text>
+        </Paper>
+      </Stack>
+    </Container>
   );
 }
