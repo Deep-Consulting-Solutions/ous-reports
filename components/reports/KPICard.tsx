@@ -53,7 +53,7 @@ export function KPICard({ title, value, subtitle, trend, icon, onClick, calculat
           {icon && <div style={{ color: 'var(--mantine-color-blue-6)' }}>{icon}</div>}
         </Group>
         
-        <Text size="xl" fw={700}>{value}</Text>
+        <Text size="xl" fw={700} style={{ color: '#212529' }}>{value}</Text>
         
         {subtitle && (
           <Text size="xs" style={{ color: '#212529' }}>{subtitle}</Text>

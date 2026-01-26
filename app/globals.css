@@ -10,6 +10,29 @@
   --mantine-color-gray-8: #343a40 !important;
   --mantine-color-gray-7: #495057 !important;
   --mantine-color-dimmed: #212529 !important;
+  --mantine-color-placeholder: #495057 !important;
+}
+
+/* Force all Mantine text to be dark */
+.mantine-Text-root {
+  color: #212529 !important;
+}
+
+/* Fix Mantine Select and Input placeholders */
+.mantine-Select-input::placeholder,
+.mantine-MultiSelect-input::placeholder,
+.mantine-Input-input::placeholder {
+  color: #495057 !important;
+  opacity: 1 !important;
+}
+
+/* Fix Recharts axis text */
+.recharts-text {
+  fill: #212529 !important;
+}
+
+.recharts-cartesian-axis-tick-value {
+  fill: #212529 !important;
 }
 
 @theme inline {
