@@ -56,7 +56,7 @@ export function KPICard({ title, value, subtitle, trend, icon, onClick, calculat
         <Text size="xl" fw={700}>{value}</Text>
         
         {subtitle && (
-          <Text size="xs" c="gray.8">{subtitle}</Text>
+          <Text size="xs" c="gray.9">{subtitle}</Text>
         )}
         
         {trend && (

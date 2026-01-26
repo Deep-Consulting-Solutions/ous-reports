@@ -96,7 +96,7 @@ export default function HomePage() {
                   <Group gap="lg">
                     {report.metrics.map((metric, idx) => (
                       <div key={idx}>
-                        <Text size="xs" c="gray.6">{metric.split(' ')[0]}</Text>
+                        <Text size="xs" c="gray.9">{metric.split(' ')[0]}</Text>
                         <Text size="sm" fw={600}>{metric.split(' ').slice(1).join(' ')}</Text>
                       </div>
                     ))}
