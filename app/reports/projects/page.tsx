@@ -263,7 +263,7 @@ export default function ProjectsPage() {
             })}
           </Table.Tbody>
         </Table>
-        <Text size="xs" c="gray.9" mt="sm">Click any row to see detailed project information</Text>
+        <Text size="xs" style={{ color: '#212529' }} mt="sm">Click any row to see detailed project information</Text>
       </Paper>
 
       {/* Secondary Visualizations */}

@@ -60,7 +60,7 @@ export default function HomePage() {
       <Stack gap="xl" py="xl">
         <div>
           <Title order={1}>OUS Reports Dashboard</Title>
-          <Text size="lg" c="gray.9" mt="xs">
+          <Text size="lg" style={{ color: '#212529' }} mt="xs">
             Business Intelligence for Energy-as-a-Service Operations
           </Text>
         </div>
@@ -90,13 +90,13 @@ export default function HomePage() {
                   
                   <div>
                     <Title order={3} mb="xs">{report.title}</Title>
-                    <Text size="sm" c="gray.9">{report.description}</Text>
+                    <Text size="sm" style={{ color: '#212529' }}>{report.description}</Text>
                   </div>
                   
                   <Group gap="lg">
                     {report.metrics.map((metric, idx) => (
                       <div key={idx}>
-                        <Text size="xs" c="gray.9">{metric.split(' ')[0]}</Text>
+                        <Text size="xs" style={{ color: '#212529' }}>{metric.split(' ')[0]}</Text>
                         <Text size="sm" fw={600}>{metric.split(' ').slice(1).join(' ')}</Text>
                       </div>
                     ))}

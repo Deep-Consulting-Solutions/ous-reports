@@ -31,7 +31,7 @@ export function KPICard({ title, value, subtitle, trend, icon, onClick, calculat
       <Stack gap="xs">
         <Group justify="space-between" align="flex-start">
           <Group gap={4}>
-            <Text size="sm" c="gray.9" fw={500}>{title}</Text>
+            <Text size="sm" fw={500} style={{ color: '#212529' }}>{title}</Text>
             {calculation && (
               <Tooltip
                 label={
@@ -56,7 +56,7 @@ export function KPICard({ title, value, subtitle, trend, icon, onClick, calculat
         <Text size="xl" fw={700}>{value}</Text>
         
         {subtitle && (
-          <Text size="xs" c="gray.9">{subtitle}</Text>
+          <Text size="xs" style={{ color: '#212529' }}>{subtitle}</Text>
         )}
         
         {trend && (

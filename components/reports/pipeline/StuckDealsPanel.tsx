@@ -122,7 +122,7 @@ export function StuckDealsPanel({ opened, onClose, deals }: StuckDealsPanelProps
         <Paper p="lg" withBorder style={{ backgroundColor: 'var(--mantine-color-blue-0)' }}>
           <Group justify="center" mb="md">
             <Text size="2rem" fw={900} c="blue.7">72/100</Text>
-            <Text size="lg" c="gray.9">(Good)</Text>
+            <Text size="lg" style={{ color: '#212529' }}>(Good)</Text>
           </Group>
           
           <Stack gap="xs">

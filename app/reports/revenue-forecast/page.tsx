@@ -200,7 +200,7 @@ export default function RevenueForecastPage() {
               <Bar dataKey="revenue" fill="#51cf66" name="Monthly Revenue" />
             </BarChart>
           </ResponsiveContainer>
-          <Text size="xs" c="gray.9" mt="sm">Click "0-2 years" bar to see projects ending soon</Text>
+          <Text size="xs" style={{ color: '#212529' }} mt="sm">Click "0-2 years" bar to see projects ending soon</Text>
         </Paper>
 
         {/* Revenue Mix */}

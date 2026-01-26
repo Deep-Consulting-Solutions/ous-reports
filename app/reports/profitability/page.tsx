@@ -170,7 +170,7 @@ export default function ProfitabilityPage() {
             <Bar dataKey="lifetimeValue" stackId="a" fill={COLORS.lifetimeValue} name="Maintenance Value" />
           </BarChart>
         </ResponsiveContainer>
-        <Text size="xs" c="gray.9" mt="sm">Click on any project bar to see detailed breakdown</Text>
+        <Text size="xs" style={{ color: '#212529' }} mt="sm">Click on any project bar to see detailed breakdown</Text>
       </Paper>
 
       {/* Secondary Visualizations */}

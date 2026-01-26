@@ -144,7 +144,7 @@ export default function PipelinePage() {
             <Bar dataKey="weightedValue" fill="#51cf66" name="Weighted Value ($K)" />
           </BarChart>
         </ResponsiveContainer>
-        <Text size="xs" c="gray.9" mt="sm">
+        <Text size="xs" style={{ color: '#212529' }} mt="sm">
           Each stage shows opportunity count, gross value, and probability-weighted value
         </Text>
       </Paper>
@@ -219,7 +219,7 @@ export default function PipelinePage() {
               <Scatter data={scatterData} fill="#228be6" />
             </ScatterChart>
           </ResponsiveContainer>
-          <Text size="xs" c="gray.9" mt="sm">Red dots are stuck deals (&gt;2x avg time). Click chart to see details.</Text>
+          <Text size="xs" style={{ color: '#212529' }} mt="sm">Red dots are stuck deals (&gt;2x avg time). Click chart to see details.</Text>
         </Paper>
       </SimpleGrid>
 

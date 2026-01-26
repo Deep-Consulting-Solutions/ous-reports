@@ -13,7 +13,7 @@ export function PageHeader({ title, description, rightSection }: PageHeaderProps
         <div>
           <Title order={1} size="h2" c="blue.8">{title}</Title>
           {description && (
-            <Text size="sm" c="gray.9" mt="xs">{description}</Text>
+            <Text size="sm" mt="xs" style={{ color: '#212529' }}>{description}</Text>
           )}
         </div>
         {rightSection && <div>{rightSection}</div>}

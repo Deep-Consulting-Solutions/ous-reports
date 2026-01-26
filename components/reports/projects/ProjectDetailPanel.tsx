@@ -124,19 +124,19 @@ export function ProjectDetailPanelOperational({ opened, onClose, project }: Proj
             <Paper p="md" withBorder>
               <Timeline active={2} bulletSize={20} lineWidth={2}>
                 <Timeline.Item bullet={<IconCheck size={12} />} title="Notify customer of delay" color="green">
-                  <Text c="gray.9" size="sm">Completed 1/9 by David</Text>
+                  <Text style={{ color: '#212529' }} size="sm">Completed 1/9 by David</Text>
                 </Timeline.Item>
                 <Timeline.Item bullet={<IconCheck size={12} />} title="Negotiate extended installation window" color="green">
-                  <Text c="gray.9" size="sm">Completed 1/10 with contractor</Text>
+                  <Text style={{ color: '#212529' }} size="sm">Completed 1/10 with contractor</Text>
                 </Timeline.Item>
                 <Timeline.Item bullet={<IconClock size={12} />} title="Confirm new delivery date with vendor" color="yellow">
-                  <Text c="gray.9" size="sm">Pending, due 1/23</Text>
+                  <Text style={{ color: '#212529' }} size="sm">Pending, due 1/23</Text>
                 </Timeline.Item>
                 <Timeline.Item bullet={<IconClock size={12} />} title="Update investor on revised timeline" color="yellow">
-                  <Text c="gray.9" size="sm">Due 1/24</Text>
+                  <Text style={{ color: '#212529' }} size="sm">Due 1/24</Text>
                 </Timeline.Item>
                 <Timeline.Item bullet={<IconClock size={12} />} title="Reschedule contractor crew" color="yellow">
-                  <Text c="gray.9" size="sm">Due by 1/25</Text>
+                  <Text style={{ color: '#212529' }} size="sm">Due by 1/25</Text>
                 </Timeline.Item>
               </Timeline>
             </Paper>
@@ -214,15 +214,15 @@ export function ProjectDetailPanelOperational({ opened, onClose, project }: Proj
                 </Group>
                 <Group gap="xs">
                   <IconClock size={16} color="gray" />
-                  <Text size="sm" c="gray.9"><strong>Installation Start:</strong> Feb 3, 2026 (revised from Jan 20)</Text>
+                  <Text size="sm" style={{ color: '#212529' }}><strong>Installation Start:</strong> Feb 3, 2026 (revised from Jan 20)</Text>
                 </Group>
                 <Group gap="xs">
                   <IconClock size={16} color="gray" />
-                  <Text size="sm" c="gray.9"><strong>Installation Complete:</strong> Feb 7, 2026 (revised from Feb 10)</Text>
+                  <Text size="sm" style={{ color: '#212529' }}><strong>Installation Complete:</strong> Feb 7, 2026 (revised from Feb 10)</Text>
                 </Group>
                 <Group gap="xs">
                   <IconClock size={16} color="gray" />
-                  <Text size="sm" c="gray.9"><strong>Final Payment Expected:</strong> Feb 14, 2026 (revised from Jan 30)</Text>
+                  <Text size="sm" style={{ color: '#212529' }}><strong>Final Payment Expected:</strong> Feb 14, 2026 (revised from Jan 30)</Text>
                 </Group>
               </Stack>
             </Paper>
