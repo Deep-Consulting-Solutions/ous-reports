@@ -1,6 +1,6 @@
 'use client';
 
-import { Container, SimpleGrid, Paper, Title, Text, Table, Stack, Badge } from '@mantine/core';
+import { Container, SimpleGrid, Paper, Title, Text, Table, Stack, Badge, Group, Tooltip as MantineTooltip, ActionIcon } from '@mantine/core';
 import { PageHeader } from '../../../components/layout/PageHeader';
 import { KPICard } from '../../../components/reports/KPICard';
 import { FilterBar } from '../../../components/reports/FilterBar';
@@ -9,7 +9,7 @@ import { useState } from 'react';
 import { Select, Slider } from '@mantine/core';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, BarChart, Bar, PieChart, Pie, Cell } from 'recharts';
 import { ServiceTermPanel } from '../../../components/reports/revenue/ServiceTermPanel';
-import { IconCalendarDollar, IconTrendingUp, IconBuildingFactory, IconChartLine } from '@tabler/icons-react';
+import { IconCalendarDollar, IconTrendingUp, IconBuildingFactory, IconChartLine, IconInfoCircle } from '@tabler/icons-react';
 
 export default function RevenueForecastPage() {
   const { contracts, forecastData } = useRevenueStore();
@@ -44,26 +44,11 @@ export default function RevenueForecastPage() {
 
   const COLORS = ['#228be6', '#82c91e'];
 
-  const calculationLogic = `Current MRR = Sum of all active Monthly Maintenance Revenue
-
-Annual ARR = Current MRR × 12
-
-Total Lifetime Value = Sum of (Monthly Revenue × Months Remaining) for all contracts
-
-24-Month Projection:
-• Guaranteed = Existing contracts MRR with realistic growth + seasonal variation
-• High Probability = Guaranteed + 15% from pipeline deals >70% probability
-• Potential = High Probability + 20% from all pipeline deals >30% probability
-
-Revenue by Term = Group contracts by years remaining, sum monthly revenue
-Contract churn events and new contract additions factored into projections`;
-
   return (
     <Container fluid>
       <PageHeader 
         title="Residual Revenue Forecasting"
         description="Model and forecast 2-20 year recurring revenue streams"
-        calculationLogic={calculationLogic}
       />
 
       <FilterBar
@@ -108,30 +93,55 @@ Contract churn events and new contract additions factored into projections`;
           subtitle="Monthly Recurring Revenue"
           icon={<IconCalendarDollar size={24} />}
           trend={{ value: 5.2, isPositive: true }}
+          calculation="Sum of Monthly Maintenance Revenue from all active contracts"
         />
         <KPICard
           title="Annual ARR"
           value={`$${(currentARR / 1000).toFixed(0)}K`}
           subtitle="Annual Recurring Revenue"
           icon={<IconChartLine size={24} />}
+          calculation="Current MRR × 12"
         />
         <KPICard
           title="Active Projects"
           value={activeProjects}
           subtitle="Generating revenue"
           icon={<IconBuildingFactory size={24} />}
+          calculation="Count of all contracts with service end date in the future"
         />
         <KPICard
           title="Total Lifetime Value"
           value={`$${(totalLifetimeValue / 1000000).toFixed(1)}M`}
           subtitle="Contracted value remaining"
           icon={<IconTrendingUp size={24} />}
+          calculation="Sum of (Monthly Revenue × Months Remaining) for all active contracts"
         />
       </SimpleGrid>
 
       {/* Main Chart - 24-Month Revenue Projection */}
       <Paper p="md" withBorder mb="xl">
-        <Title order={3} mb="md">24-Month Revenue Projection</Title>
+        <Group justify="space-between" align="center" mb="md">
+          <Title order={3}>24-Month Revenue Projection</Title>
+          <MantineTooltip
+            label={
+              <div style={{ maxWidth: 350 }}>
+                <Text size="xs" fw={600} mb={4}>Projection Model</Text>
+                <Text size="xs" style={{ whiteSpace: 'pre-line' }}>
+                  Guaranteed = Existing MRR with growth + seasonal variation{'\n'}
+                  High Probability = Guaranteed + 15% from pipeline{'\n'}
+                  Potential = High Prob + 20% from pipeline{'\n\n'}
+                  Includes contract churn events and new contract additions
+                </Text>
+              </div>
+            }
+            multiline
+            withArrow
+          >
+            <ActionIcon variant="subtle" color="gray" size="sm">
+              <IconInfoCircle size={16} />
+            </ActionIcon>
+          </MantineTooltip>
+        </Group>
         <ResponsiveContainer width="100%" height={400}>
           <AreaChart data={forecastData}>
             <CartesianGrid strokeDasharray="3 3" />
@@ -150,7 +160,23 @@ Contract churn events and new contract additions factored into projections`;
       <SimpleGrid cols={2} spacing="md" mb="xl">
         {/* Revenue by Term Remaining */}
         <Paper p="md" withBorder>
-          <Title order={4} mb="md">Revenue by Service Term Remaining</Title>
+          <Group justify="space-between" align="center" mb="md">
+            <Title order={4}>Revenue by Service Term Remaining</Title>
+            <MantineTooltip
+              label={
+                <div style={{ maxWidth: 300 }}>
+                  <Text size="xs" fw={600} mb={4}>Calculation</Text>
+                  <Text size="xs">Contracts grouped by years remaining (0-2, 3-5, 6-10, 11-25), showing monthly revenue per group. Click 0-2 years to see expiring contracts.</Text>
+                </div>
+              }
+              multiline
+              withArrow
+            >
+              <ActionIcon variant="subtle" color="gray" size="sm">
+                <IconInfoCircle size={16} />
+              </ActionIcon>
+            </MantineTooltip>
+          </Group>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={termData} onClick={(e: any) => {
               if (e && e.activePayload) {
@@ -174,12 +200,28 @@ Contract churn events and new contract additions factored into projections`;
               <Bar dataKey="revenue" fill="#51cf66" name="Monthly Revenue" />
             </BarChart>
           </ResponsiveContainer>
-          <Text size="xs" c="gray.7" mt="sm">Click "0-2 years" bar to see projects ending soon</Text>
+          <Text size="xs" c="gray.9" mt="sm">Click "0-2 years" bar to see projects ending soon</Text>
         </Paper>
 
         {/* Revenue Mix */}
         <Paper p="md" withBorder>
-          <Title order={4} mb="md">Revenue Mix</Title>
+          <Group justify="space-between" align="center" mb="md">
+            <Title order={4}>Revenue Mix</Title>
+            <MantineTooltip
+              label={
+                <div style={{ maxWidth: 300 }}>
+                  <Text size="xs" fw={600} mb={4}>Calculation</Text>
+                  <Text size="xs">Breakdown of current MRR sources: 85% from existing maintenance contracts, 15% projected from high-probability pipeline</Text>
+                </div>
+              }
+              multiline
+              withArrow
+            >
+              <ActionIcon variant="subtle" color="gray" size="sm">
+                <IconInfoCircle size={16} />
+              </ActionIcon>
+            </MantineTooltip>
+          </Group>
           <ResponsiveContainer width="100%" height={300}>
             <PieChart>
               <Pie

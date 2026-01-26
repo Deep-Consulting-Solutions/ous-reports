@@ -60,7 +60,7 @@ export default function HomePage() {
       <Stack gap="xl" py="xl">
         <div>
           <Title order={1}>OUS Reports Dashboard</Title>
-          <Text size="lg" c="gray.7" mt="xs">
+          <Text size="lg" c="gray.9" mt="xs">
             Business Intelligence for Energy-as-a-Service Operations
           </Text>
         </div>
@@ -90,7 +90,7 @@ export default function HomePage() {
                   
                   <div>
                     <Title order={3} mb="xs">{report.title}</Title>
-                    <Text size="sm" c="gray.7">{report.description}</Text>
+                    <Text size="sm" c="gray.9">{report.description}</Text>
                   </div>
                   
                   <Group gap="lg">

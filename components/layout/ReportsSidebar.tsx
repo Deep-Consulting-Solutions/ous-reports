@@ -29,7 +29,7 @@ export function ReportsSidebar() {
       <Stack gap="xs">
         <div style={{ padding: '1rem 0', borderBottom: '1px solid #e9ecef' }}>
           <Text size="xl" fw={700} c="blue.7">OUS Reports</Text>
-          <Text size="xs" c="gray.7">Business Intelligence Dashboard</Text>
+          <Text size="xs" c="gray.9">Business Intelligence Dashboard</Text>
         </div>
         
         <Stack gap="xs" mt="md">
@@ -52,7 +52,7 @@ export function ReportsSidebar() {
         </Stack>
         
         <div style={{ marginTop: 'auto', paddingTop: '2rem', borderTop: '1px solid #e9ecef' }}>
-          <Text size="xs" c="gray.7">© 2026 OUS Energy Services</Text>
+          <Text size="xs" c="gray.9">© 2026 OUS Energy Services</Text>
         </div>
       </Stack>
     </AppShell.Navbar>

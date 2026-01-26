@@ -1,6 +1,6 @@
 'use client';
 
-import { Container, SimpleGrid, Paper, Title, Text, Table, Stack, Badge, Group, Button } from '@mantine/core';
+import { Container, SimpleGrid, Paper, Title, Text, Table, Stack, Badge, Group, Button, Tooltip as MantineTooltip, ActionIcon } from '@mantine/core';
 import { PageHeader } from '../../../components/layout/PageHeader';
 import { KPICard } from '../../../components/reports/KPICard';
 import { FilterBar } from '../../../components/reports/FilterBar';
@@ -9,7 +9,7 @@ import { useState } from 'react';
 import { Select, MultiSelect } from '@mantine/core';
 import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts';
 import { ProjectDetailPanelOperational } from '../../../components/reports/projects/ProjectDetailPanel';
-import { IconChecklist, IconClock, IconAlertTriangle, IconBan, IconFilter, IconFileExport } from '@tabler/icons-react';
+import { IconChecklist, IconClock, IconAlertTriangle, IconBan, IconFilter, IconFileExport, IconInfoCircle } from '@tabler/icons-react';
 
 const HEALTH_COLORS = {
   'On Track': '#51cf66',
@@ -64,30 +64,11 @@ export default function ProjectsPage() {
 
   const selectedProject = activeProjects.find(p => p.id === selectedProjectId);
 
-  const calculationLogic = `Total Active Projects = Count of all projects not yet completed
-
-On Schedule % = (Projects with "On Track" health / Total Active) × 100
-
-Delayed Count = Projects with "Delayed" health status
-Delayed = Current stage duration exceeds expected timeline by >5 days
-
-Blocked Count = Projects with "Blocked" health status
-Blocked = Unable to proceed to next stage due to external dependency
-
-Health Status Categories:
-• On Track: Meeting milestones, no issues
-• At Risk: Minor concerns, watching closely
-• Delayed: Behind schedule, action plan in place
-• Blocked: Cannot proceed, awaiting resolution
-
-Project Distribution by PM = Count of active projects per project manager`;
-
   return (
     <Container fluid>
       <PageHeader 
         title="Project Status & Execution Dashboard"
         description="Real-time operational tracking and issue management"
-        calculationLogic={calculationLogic}
         rightSection={
           <Group>
             <Button 
@@ -121,7 +102,10 @@ Project Distribution by PM = Count of active projects per project manager`;
               placeholder="All PMs"
               data={[
                 { value: 'david', label: 'David Thurnau' },
-                { value: 'mike-h', label: 'Mike Hilton' },
+                { value: 'sarah', label: 'Sarah Chen' },
+                { value: 'marcus', label: 'Marcus Williams' },
+                { value: 'robert', label: 'Robert Kim' },
+                { value: 'jennifer', label: 'Jennifer Lopez' },
                 { value: 'mike-e', label: 'Mike Erickson' },
               ]}
               style={{ minWidth: 200 }}
@@ -150,24 +134,28 @@ Project Distribution by PM = Count of active projects per project manager`;
           value={totalProjects}
           subtitle="Total in execution"
           icon={<IconChecklist size={24} />}
+          calculation="Count of all projects not yet completed (status != 'Completed')"
         />
         <KPICard
           title="On Schedule"
           value={`${onTrackCount} (${Math.round((onTrackCount / totalProjects) * 100)}%)`}
           subtitle="Healthy projects"
           icon={<IconClock size={24} />}
+          calculation="Projects with health status = 'On Track'\nMeeting all milestones with no issues"
         />
         <KPICard
           title="Delayed"
           value={`${delayedCount} (${Math.round((delayedCount / totalProjects) * 100)}%)`}
           subtitle="Needs attention"
           icon={<IconAlertTriangle size={24} />}
+          calculation="Projects with health status = 'Delayed'\nBehind schedule by >5 days, action plan in place"
         />
         <KPICard
           title="Blocked"
           value={`${blockedCount} (${Math.round((blockedCount / totalProjects) * 100)}%)`}
           subtitle="Critical issues"
           icon={<IconBan size={24} />}
+          calculation="Projects with health status = 'Blocked'\nUnable to proceed due to external dependency"
         />
       </SimpleGrid>
 
@@ -185,7 +173,23 @@ Project Distribution by PM = Count of active projects per project manager`;
 
       {/* Main Project Table */}
       <Paper p="md" withBorder mb="xl">
-        <Title order={4} mb="md">Project Status Table</Title>
+        <Group justify="space-between" align="center" mb="md">
+          <Title order={4}>Project Status Table</Title>
+          <MantineTooltip
+            label={
+              <div style={{ maxWidth: 300 }}>
+                <Text size="xs" fw={600} mb={4}>Table Guide</Text>
+                <Text size="xs">Color-coded rows: Green = On Track, Yellow = At Risk, Red = Delayed, Gray = Blocked. Click any row for detailed drill-down.</Text>
+              </div>
+            }
+            multiline
+            withArrow
+          >
+            <ActionIcon variant="subtle" color="gray" size="sm">
+              <IconInfoCircle size={16} />
+            </ActionIcon>
+          </MantineTooltip>
+        </Group>
         <Table highlightOnHover>
           <Table.Thead>
             <Table.Tr>
@@ -259,14 +263,35 @@ Project Distribution by PM = Count of active projects per project manager`;
             })}
           </Table.Tbody>
         </Table>
-        <Text size="xs" c="gray.7" mt="sm">Click any row to see detailed project information</Text>
+        <Text size="xs" c="gray.9" mt="sm">Click any row to see detailed project information</Text>
       </Paper>
 
       {/* Secondary Visualizations */}
       <SimpleGrid cols={2} spacing="md" mb="xl">
         {/* Health Distribution */}
         <Paper p="md" withBorder>
-          <Title order={4} mb="md">Projects by Health Status</Title>
+          <Group justify="space-between" align="center" mb="md">
+            <Title order={4}>Projects by Health Status</Title>
+            <MantineTooltip
+              label={
+                <div style={{ maxWidth: 300 }}>
+                  <Text size="xs" fw={600} mb={4}>Health Categories</Text>
+                  <Text size="xs" style={{ whiteSpace: 'pre-line' }}>
+                    On Track = Meeting milestones, no issues{'\n'}
+                    At Risk = Minor concerns, monitoring{'\n'}
+                    Delayed = Behind by &gt;5 days{'\n'}
+                    Blocked = Cannot proceed
+                  </Text>
+                </div>
+              }
+              multiline
+              withArrow
+            >
+              <ActionIcon variant="subtle" color="gray" size="sm">
+                <IconInfoCircle size={16} />
+              </ActionIcon>
+            </MantineTooltip>
+          </Group>
           <ResponsiveContainer width="100%" height={250}>
             <PieChart>
               <Pie
@@ -290,7 +315,23 @@ Project Distribution by PM = Count of active projects per project manager`;
 
         {/* Projects by PM */}
         <Paper p="md" withBorder>
-          <Title order={4} mb="md">Projects by Project Manager</Title>
+          <Group justify="space-between" align="center" mb="md">
+            <Title order={4}>Projects by Project Manager</Title>
+            <MantineTooltip
+              label={
+                <div style={{ maxWidth: 300 }}>
+                  <Text size="xs" fw={600} mb={4}>Calculation</Text>
+                  <Text size="xs">Count of active projects per project manager. Useful for capacity planning and workload balancing.</Text>
+                </div>
+              }
+              multiline
+              withArrow
+            >
+              <ActionIcon variant="subtle" color="gray" size="sm">
+                <IconInfoCircle size={16} />
+              </ActionIcon>
+            </MantineTooltip>
+          </Group>
           <ResponsiveContainer width="100%" height={250}>
             <BarChart data={pmData}>
               <CartesianGrid strokeDasharray="3 3" />

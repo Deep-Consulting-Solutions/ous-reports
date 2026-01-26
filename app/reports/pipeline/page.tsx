@@ -1,6 +1,6 @@
 'use client';
 
-import { Container, SimpleGrid, Paper, Title, Text, Table, Stack, Badge } from '@mantine/core';
+import { Container, SimpleGrid, Paper, Title, Text, Table, Stack, Badge, Group, Tooltip as MantineTooltip, ActionIcon } from '@mantine/core';
 import { PageHeader } from '../../../components/layout/PageHeader';
 import { KPICard } from '../../../components/reports/KPICard';
 import { FilterBar } from '../../../components/reports/FilterBar';
@@ -9,7 +9,7 @@ import { useState } from 'react';
 import { Select, MultiSelect } from '@mantine/core';
 import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ScatterChart, Scatter } from 'recharts';
 import { StuckDealsPanel } from '../../../components/reports/pipeline/StuckDealsPanel';
-import { IconChartPie, IconCurrencyDollar, IconBriefcase, IconPercentage } from '@tabler/icons-react';
+import { IconChartPie, IconCurrencyDollar, IconBriefcase, IconPercentage, IconInfoCircle } from '@tabler/icons-react';
 
 export default function PipelinePage() {
   const { opportunities } = usePipelineStore();
@@ -57,34 +57,11 @@ export default function PipelinePage() {
     isStuck: o.daysInStage > (avgDaysInStage[o.stage] || 20) * 2,
   }));
 
-  const calculationLogic = `Gross Pipeline = Sum of all opportunity values (unadjusted)
-
-Weighted Pipeline = Sum of (Opportunity Value × Stage Probability)
-Stage Probabilities:
-• Lead: 10%
-• Proposal Dev: 30%
-• Proposal Sent: 50%
-• MOU: 70%
-• Contract Signed: 90%
-
-Average Deal Size = Gross Pipeline / Number of Opportunities
-
-Pipeline Funnel = Count and value of opportunities at each stage
-Weighted Value shows realistic expected revenue
-
-Margin Profile = Distribution of deals by expected margin:
-• High: 25-35% margin
-• Medium: 15-24% margin
-• Low: 5-14% margin
-
-Stuck Deals = Opportunities with >2× average days in stage for that stage`;
-
   return (
     <Container fluid>
       <PageHeader 
         title="Sales Pipeline Quality Dashboard"
         description="Weighted pipeline value and conversion analysis"
-        calculationLogic={calculationLogic}
       />
 
       <FilterBar
@@ -131,6 +108,7 @@ Stuck Deals = Opportunities with >2× average days in stage for that stage`;
           value={`$${(grossPipelineValue / 1000000).toFixed(1)}M`}
           subtitle="Total opportunity value"
           icon={<IconCurrencyDollar size={24} />}
+          calculation="Sum of all opportunity values (unadjusted)"
         />
         <KPICard
           title="Weighted Pipeline Value"
@@ -166,7 +144,7 @@ Stuck Deals = Opportunities with >2× average days in stage for that stage`;
             <Bar dataKey="weightedValue" fill="#51cf66" name="Weighted Value ($K)" />
           </BarChart>
         </ResponsiveContainer>
-        <Text size="xs" c="gray.7" mt="sm">
+        <Text size="xs" c="gray.9" mt="sm">
           Each stage shows opportunity count, gross value, and probability-weighted value
         </Text>
       </Paper>
@@ -175,7 +153,23 @@ Stuck Deals = Opportunities with >2× average days in stage for that stage`;
       <SimpleGrid cols={2} spacing="md" mb="xl">
         {/* Margin Profile */}
         <Paper p="md" withBorder>
-          <Title order={4} mb="md">Pipeline by Margin Profile</Title>
+          <Group justify="space-between" align="center" mb="md">
+            <Title order={4}>Pipeline by Margin Profile</Title>
+            <MantineTooltip
+              label={
+                <div style={{ maxWidth: 300 }}>
+                  <Text size="xs" fw={600} mb={4}>Calculation</Text>
+                  <Text size="xs">Count of opportunities grouped by expected margin:\nHigh: 25-35%\nMedium: 15-24%\nLow: 5-14%</Text>
+                </div>
+              }
+              multiline
+              withArrow
+            >
+              <ActionIcon variant="subtle" color="gray" size="sm">
+                <IconInfoCircle size={16} />
+              </ActionIcon>
+            </MantineTooltip>
+          </Group>
           <ResponsiveContainer width="100%" height={250}>
             <PieChart>
               <Pie
@@ -199,7 +193,23 @@ Stuck Deals = Opportunities with >2× average days in stage for that stage`;
 
         {/* Deal Size vs Days in Stage */}
         <Paper p="md" withBorder>
-          <Title order={4} mb="md">Deal Size vs. Days in Stage</Title>
+          <Group justify="space-between" align="center" mb="md">
+            <Title order={4}>Deal Size vs. Days in Stage</Title>
+            <MantineTooltip
+              label={
+                <div style={{ maxWidth: 300 }}>
+                  <Text size="xs" fw={600} mb={4}>Stuck Deal Detection</Text>
+                  <Text size="xs">Red dots = stuck deals (&gt;2× avg days for that stage). Click chart to see details and recommended actions.</Text>
+                </div>
+              }
+              multiline
+              withArrow
+            >
+              <ActionIcon variant="subtle" color="gray" size="sm">
+                <IconInfoCircle size={16} />
+              </ActionIcon>
+            </MantineTooltip>
+          </Group>
           <ResponsiveContainer width="100%" height={250}>
             <ScatterChart onClick={() => setDrillDownOpen(true)}>
               <CartesianGrid />
@@ -209,7 +219,7 @@ Stuck Deals = Opportunities with >2× average days in stage for that stage`;
               <Scatter data={scatterData} fill="#228be6" />
             </ScatterChart>
           </ResponsiveContainer>
-          <Text size="xs" c="gray.7" mt="sm">Red dots are stuck deals (&gt;2x avg time). Click chart to see details.</Text>
+          <Text size="xs" c="gray.9" mt="sm">Red dots are stuck deals (&gt;2x avg time). Click chart to see details.</Text>
         </Paper>
       </SimpleGrid>
 

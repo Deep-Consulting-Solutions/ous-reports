@@ -1,6 +1,6 @@
 'use client';
 
-import { Container, SimpleGrid, Paper, Title, Text, Table, Stack } from '@mantine/core';
+import { Container, SimpleGrid, Paper, Title, Text, Table, Stack, Group, Tooltip as MantineTooltip, ActionIcon } from '@mantine/core';
 import { PageHeader } from '../../../components/layout/PageHeader';
 import { KPICard } from '../../../components/reports/KPICard';
 import { FilterBar } from '../../../components/reports/FilterBar';
@@ -9,7 +9,7 @@ import { useState } from 'react';
 import { Select } from '@mantine/core';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { CapitalDeployedPanel } from '../../../components/reports/cashflow/CapitalDeployedPanel';
-import { IconCash, IconArrowUp, IconArrowDown, IconWallet } from '@tabler/icons-react';
+import { IconCash, IconArrowUp, IconArrowDown, IconWallet, IconInfoCircle } from '@tabler/icons-react';
 
 export default function CashFlowPage() {
   const { items, currentCashPosition, capitalDeployed } = useCashFlowStore();
@@ -37,30 +37,11 @@ export default function CashFlowPage() {
     { name: 'Ending Position', start: netPosition, inflow: 0, outflow: 0 },
   ];
 
-  const calculationLogic = `Current Cash Position = Bank balance as of today
-
-Capital Deployed = Sum of all project capital not yet recovered from investors
-
-Expected Inflows (30d) = Sum of:
-• 50% Advance payments due within 30 days
-• Final Payments due within 30 days
-• Monthly Maintenance Revenue
-
-Expected Outflows (30d) = Sum of:
-• Contractor Payments due within 30 days
-• Equipment Purchases due within 30 days
-• Operating Expenses (payroll, rent, etc.)
-
-Net Position (30d) = Current Cash + Inflows - Outflows
-
-Waterfall Chart = Cumulative cash flow showing starting position → inflow categories → outflow categories → ending position`;
-
   return (
     <Container fluid>
       <PageHeader 
         title="Cash Flow Forecasting"
         description="Predict cash needs and investor payment timing"
-        calculationLogic={calculationLogic}
       />
 
       <FilterBar
@@ -98,6 +79,7 @@ Waterfall Chart = Cumulative cash flow showing starting position → inflow cate
           value={`$${(currentCashPosition / 1000).toFixed(0)}K`}
           subtitle="Available cash"
           icon={<IconCash size={24} />}
+          calculation="Bank balance as of today"
         />
         <KPICard
           title="Capital Deployed"
@@ -105,6 +87,7 @@ Waterfall Chart = Cumulative cash flow showing starting position → inflow cate
           subtitle="Not yet recovered"
           icon={<IconWallet size={24} />}
           onClick={() => setDrillDownOpen(true)}
+          calculation="Sum of all project capital not yet recovered from investors. Click to see details."
         />
         <KPICard
           title="Expected Inflows (30d)"
@@ -112,18 +95,42 @@ Waterfall Chart = Cumulative cash flow showing starting position → inflow cate
           subtitle="Advances + Payments"
           icon={<IconArrowUp size={24} />}
           trend={{ value: 12.5, isPositive: true }}
+          calculation="Sum of 50% Advances + Final Payments + Maintenance Revenue due within 30 days"
         />
         <KPICard
           title="Net Position (30d)"
           value={`$${(netPosition / 1000).toFixed(0)}K`}
           subtitle="Projected cash"
           icon={<IconCash size={24} />}
+          calculation="Current Cash Position + Expected Inflows - Expected Outflows (next 30 days)"
         />
       </SimpleGrid>
 
       {/* Waterfall Chart */}
       <Paper p="md" withBorder mb="xl">
-        <Title order={3} mb="md">90-Day Cash Flow Projection</Title>
+        <Group justify="space-between" align="center" mb="md">
+          <Title order={3}>90-Day Cash Flow Projection</Title>
+          <MantineTooltip
+            label={
+              <div style={{ maxWidth: 350 }}>
+                <Text size="xs" fw={600} mb={4}>Waterfall Logic</Text>
+                <Text size="xs" style={{ whiteSpace: 'pre-line' }}>
+                  Starting Cash → Add Inflows → Subtract Outflows{'\n\n'}
+                  Green = Inflows (advances, final payments, maintenance){'\n'}
+                  Red = Outflows (contractors, equipment, operating){'\n'}
+                  Gray = Start/End positions{'\n\n'}
+                  Each bar shows cumulative impact on cash position
+                </Text>
+              </div>
+            }
+            multiline
+            withArrow
+          >
+            <ActionIcon variant="subtle" color="gray" size="sm">
+              <IconInfoCircle size={16} />
+            </ActionIcon>
+          </MantineTooltip>
+        </Group>
         <ResponsiveContainer width="100%" height={400}>
           <BarChart data={waterfallData}>
             <CartesianGrid strokeDasharray="3 3" />

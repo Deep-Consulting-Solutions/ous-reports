@@ -1,6 +1,6 @@
 'use client';
 
-import { Container, SimpleGrid, Paper, Title, Text, Table, Stack } from '@mantine/core';
+import { Container, SimpleGrid, Paper, Title, Text, Table, Stack, Group, Tooltip as MantineTooltip, ActionIcon } from '@mantine/core';
 import { PageHeader } from '../../../components/layout/PageHeader';
 import { KPICard } from '../../../components/reports/KPICard';
 import { FilterBar, DateRangeFilter, TechnologyFilter, ChannelFilter, StatusFilter } from '../../../components/reports/FilterBar';
@@ -8,7 +8,7 @@ import { useProfitabilityStore } from '../../../stores/profitability-store';
 import { useState } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell, LineChart, Line } from 'recharts';
 import { ProjectDetailPanel } from '../../../components/reports/profitability/ProjectDetailPanel';
-import { IconChartBar, IconCurrencyDollar, IconTrendingUp, IconBuildingFactory } from '@tabler/icons-react';
+import { IconChartBar, IconCurrencyDollar, IconTrendingUp, IconBuildingFactory, IconInfoCircle } from '@tabler/icons-react';
 
 const COLORS = {
   equipmentCost: '#e9ecef',
@@ -76,22 +76,11 @@ export default function ProfitabilityPage() {
 
   const selectedProject = projects.find(p => p.id === selectedProjectId);
 
-  const calculationLogic = `Total Upfront Margin = Sum of (Project Value - Equipment Cost - Installation Cost) for all projects
-
-Margin % = (Upfront Margin / Project Value) × 100
-
-Lifetime Value = Upfront Margin + (Monthly Maintenance Revenue × Service Term Months)
-
-Average Project Size = Total Project Value / Number of Projects
-
-Technology Revenue = Sum of Project Values for each technology type`;
-
   return (
     <Container fluid>
       <PageHeader 
         title="Project Profitability Dashboard"
         description="Track upfront margins and lifetime value across all OUS projects"
-        calculationLogic={calculationLogic}
       />
 
       <FilterBar
@@ -112,6 +101,7 @@ Technology Revenue = Sum of Project Values for each technology type`;
           value={totalProjects}
           subtitle="Completed projects"
           icon={<IconBuildingFactory size={24} />}
+          calculation="Count of all projects with status = 'Completed' or 'Active' in current year"
         />
         <KPICard
           title="Total Upfront Margin"
@@ -119,24 +109,48 @@ Technology Revenue = Sum of Project Values for each technology type`;
           subtitle={`Avg ${avgMarginPercent.toFixed(1)}%`}
           icon={<IconCurrencyDollar size={24} />}
           trend={{ value: 15.2, isPositive: true }}
+          calculation="Sum of (Project Value - Equipment Cost - Installation Cost) for all projects\n\nAvg % = Total Margin / Total Project Value × 100"
         />
         <KPICard
           title="Lifetime Value"
           value={`$${(totalLifetimeValue / 1000000).toFixed(2)}M`}
           subtitle="Including maintenance"
           icon={<IconTrendingUp size={24} />}
+          calculation="Sum of all projects:\nUpfront Margin + (Monthly Maintenance × Service Term Months)"
         />
         <KPICard
           title="Average Project Size"
           value={`$${(avgProjectSize / 1000).toFixed(0)}K`}
           subtitle="Project value"
           icon={<IconChartBar size={24} />}
+          calculation="Total Project Value / Number of Projects"
         />
       </SimpleGrid>
 
       {/* Main Chart - Project Profitability Breakdown */}
       <Paper p="md" withBorder mb="xl">
-        <Title order={3} mb="md">Margin Analysis by Project</Title>
+        <Group justify="space-between" align="center" mb="md">
+          <Title order={3}>Margin Analysis by Project</Title>
+          <MantineTooltip
+            label={
+              <div style={{ maxWidth: 350 }}>
+                <Text size="xs" fw={600} mb={4}>Chart Breakdown</Text>
+                <Text size="xs" style={{ whiteSpace: 'pre-line' }}>
+                  Gray bars = Equipment & Installation costs{'\n'}
+                  Green bars = OUS upfront margin{'\n'}
+                  Light green = Additional lifetime value from maintenance{'\n\n'}
+                  Click any bar to see full project details
+                </Text>
+              </div>
+            }
+            multiline
+            withArrow
+          >
+            <ActionIcon variant="subtle" color="gray" size="sm">
+              <IconInfoCircle size={16} />
+            </ActionIcon>
+          </MantineTooltip>
+        </Group>
         <ResponsiveContainer width="100%" height={400}>
           <BarChart data={barChartData} onClick={(e: any) => e && handleBarClick(e.activePayload?.[0]?.payload)}>
             <CartesianGrid strokeDasharray="3 3" />
@@ -156,14 +170,30 @@ Technology Revenue = Sum of Project Values for each technology type`;
             <Bar dataKey="lifetimeValue" stackId="a" fill={COLORS.lifetimeValue} name="Maintenance Value" />
           </BarChart>
         </ResponsiveContainer>
-        <Text size="xs" c="gray.7" mt="sm">Click on any project bar to see detailed breakdown</Text>
+        <Text size="xs" c="gray.9" mt="sm">Click on any project bar to see detailed breakdown</Text>
       </Paper>
 
       {/* Secondary Visualizations */}
       <SimpleGrid cols={2} spacing="md" mb="xl">
         {/* Technology Distribution */}
         <Paper p="md" withBorder>
-          <Title order={4} mb="md">Revenue by Technology Type</Title>
+          <Group justify="space-between" align="center" mb="md">
+            <Title order={4}>Revenue by Technology Type</Title>
+            <MantineTooltip
+              label={
+                <div style={{ maxWidth: 300 }}>
+                  <Text size="xs" fw={600} mb={4}>Calculation</Text>
+                  <Text size="xs">Sum of Project Values grouped by technology type (HVAC, Lighting, Refrigeration, Controls, Power Optimization)</Text>
+                </div>
+              }
+              multiline
+              withArrow
+            >
+              <ActionIcon variant="subtle" color="gray" size="sm">
+                <IconInfoCircle size={16} />
+              </ActionIcon>
+            </MantineTooltip>
+          </Group>
           <ResponsiveContainer width="100%" height={300}>
             <PieChart>
               <Pie
@@ -187,7 +217,23 @@ Technology Revenue = Sum of Project Values for each technology type`;
 
         {/* Margin Trend */}
         <Paper p="md" withBorder>
-          <Title order={4} mb="md">Margin % Trend Over Time</Title>
+          <Group justify="space-between" align="center" mb="md">
+            <Title order={4}>Margin % Trend Over Time</Title>
+            <MantineTooltip
+              label={
+                <div style={{ maxWidth: 300 }}>
+                  <Text size="xs" fw={600} mb={4}>Calculation</Text>
+                  <Text size="xs">Average Margin % = (Sum of Upfront Margins / Sum of Project Values) × 100, calculated quarterly</Text>
+                </div>
+              }
+              multiline
+              withArrow
+            >
+              <ActionIcon variant="subtle" color="gray" size="sm">
+                <IconInfoCircle size={16} />
+              </ActionIcon>
+            </MantineTooltip>
+          </Group>
           <ResponsiveContainer width="100%" height={300}>
             <LineChart data={marginTrend}>
               <CartesianGrid strokeDasharray="3 3" />
@@ -202,7 +248,23 @@ Technology Revenue = Sum of Project Values for each technology type`;
 
       {/* Top Projects Table */}
       <Paper p="md" withBorder>
-        <Title order={4} mb="md">Top 5 Projects by Profitability</Title>
+        <Group justify="space-between" align="center" mb="md">
+          <Title order={4}>Top 5 Projects by Profitability</Title>
+          <MantineTooltip
+            label={
+              <div style={{ maxWidth: 300 }}>
+                <Text size="xs" fw={600} mb={4}>Calculation</Text>
+                <Text size="xs">Sorted by Lifetime Value (Upfront Margin + Maintenance Revenue), highest to lowest</Text>
+              </div>
+            }
+            multiline
+            withArrow
+          >
+            <ActionIcon variant="subtle" color="gray" size="sm">
+              <IconInfoCircle size={16} />
+            </ActionIcon>
+          </MantineTooltip>
+        </Group>
         <Table>
           <Table.Thead>
             <Table.Tr>
