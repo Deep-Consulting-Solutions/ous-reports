@@ -13,7 +13,7 @@ export function StuckDealsPanel({ opened, onClose, deals }: StuckDealsPanelProps
   // Hardcoded stuck deals as per plan
   const stuckDeals = [
     {
-      name: 'ABC Corporation Data Center - Power Optimization',
+      name: 'Metro Data Center - Power Optimization',
       value: 425000,
       stage: 'Proposal Sent',
       daysInStage: 67,
@@ -21,11 +21,11 @@ export function StuckDealsPanel({ opened, onClose, deals }: StuckDealsPanelProps
       lastActivity: 'Email sent 12/15/25, no response',
       issue: 'CFO concerned about effective interest rate calculations',
       action: 'Schedule call to address financial concerns, offer alternative payment structure',
-      owner: 'Mike Erickson',
+      owner: 'Sarah Chen',
       priority: 'High',
     },
     {
-      name: 'XYZ Manufacturing - Comprehensive Retrofit',
+      name: 'Pinnacle Manufacturing - Comprehensive Retrofit',
       value: 1200000,
       stage: 'MOU/Contract Negotiation',
       daysInStage: 89,
@@ -38,7 +38,7 @@ export function StuckDealsPanel({ opened, onClose, deals }: StuckDealsPanelProps
       note: 'Mega deal',
     },
     {
-      name: 'Local School District - HVAC Upgrade',
+      name: 'Springfield School District - HVAC Upgrade',
       value: 185000,
       stage: 'Proposal Development',
       daysInStage: 42,
@@ -46,7 +46,7 @@ export function StuckDealsPanel({ opened, onClose, deals }: StuckDealsPanelProps
       lastActivity: 'Waiting on utility bill data from customer',
       issue: 'Customer slow to provide required information',
       action: 'Send follow-up with deadline, flag as low priority if no response',
-      owner: 'Jenna',
+      owner: 'Jenna Rodriguez',
       priority: 'Medium',
     },
     {
@@ -58,7 +58,7 @@ export function StuckDealsPanel({ opened, onClose, deals }: StuckDealsPanelProps
       lastActivity: 'Site visits completed, awaiting customer approval for engineering audit',
       issue: 'Waiting on MOU signature for engineering assessment',
       action: 'Leverage success of Phase 1, send MOU reminder',
-      owner: 'Mike Erickson',
+      owner: 'Robert Kim',
       priority: 'Low',
       note: 'Warm relationship',
     },
@@ -122,7 +122,7 @@ export function StuckDealsPanel({ opened, onClose, deals }: StuckDealsPanelProps
         <Paper p="lg" withBorder style={{ backgroundColor: 'var(--mantine-color-blue-0)' }}>
           <Group justify="center" mb="md">
             <Text size="2rem" fw={900} c="blue.7">72/100</Text>
-            <Text size="lg" c="dimmed">(Good)</Text>
+            <Text size="lg" c="gray.7">(Good)</Text>
           </Group>
           
           <Stack gap="xs">
@@ -132,15 +132,15 @@ export function StuckDealsPanel({ opened, onClose, deals }: StuckDealsPanelProps
             </Group>
             <Group justify="apart">
               <Text size="sm">Conversion:</Text>
-              <Text size="sm" c="orange.7" fw={600}>Needs Improvement (8% proposal→MOU vs. 30% target)</Text>
+              <Text size="sm" c="orange.7" fw={600}>Needs Improvement (21% proposal→MOU vs. 30% target)</Text>
             </Group>
             <Group justify="apart">
               <Text size="sm">Quality:</Text>
-              <Text size="sm" c="green.7" fw={600}>Good (60% high/medium margin deals)</Text>
+              <Text size="sm" c="green.7" fw={600}>Strong (71% high/medium margin deals)</Text>
             </Group>
             <Group justify="apart">
               <Text size="sm">Coverage:</Text>
-              <Text size="sm" c="green.7" fw={600}>Excellent (2.8x quarterly revenue target)</Text>
+              <Text size="sm" c="green.7" fw={600}>Excellent (3.2x quarterly revenue target)</Text>
             </Group>
           </Stack>
         </Paper>

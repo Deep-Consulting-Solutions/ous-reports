@@ -49,7 +49,7 @@ export const useRevenueStore = create<RevenueStore>((set) => ({
     {
       id: '4',
       projectName: 'Midwest Hospital - Lighting',
-      customer: 'Midwest Hospital',
+      customer: 'Midwest Regional Hospital',
       monthlyRevenue: 1600,
       serviceStartDate: new Date('2025-08-22'),
       serviceEndDate: new Date('2032-08-22'),
@@ -59,8 +59,8 @@ export const useRevenueStore = create<RevenueStore>((set) => ({
     },
     {
       id: '5',
-      projectName: 'ABC Manufacturing - LED Retrofit',
-      customer: 'ABC Manufacturing',
+      projectName: 'Acme Manufacturing - LED Retrofit',
+      customer: 'Acme Manufacturing Corp',
       monthlyRevenue: 1850,
       serviceStartDate: new Date('2020-07-10'),
       serviceEndDate: new Date('2027-03-10'),
@@ -70,8 +70,8 @@ export const useRevenueStore = create<RevenueStore>((set) => ({
     },
     {
       id: '6',
-      projectName: 'XYZ Warehouse - HVAC Upgrade',
-      customer: 'XYZ Warehouse',
+      projectName: 'Parkside Logistics - HVAC Upgrade',
+      customer: 'Parkside Logistics LLC',
       monthlyRevenue: 3200,
       serviceStartDate: new Date('2021-08-01'),
       serviceEndDate: new Date('2026-08-01'),
@@ -81,8 +81,8 @@ export const useRevenueStore = create<RevenueStore>((set) => ({
     },
     {
       id: '7',
-      projectName: 'Local School District - HVAC',
-      customer: 'Local School District',
+      projectName: 'Springfield School District - HVAC',
+      customer: 'Springfield Unified School District',
       monthlyRevenue: 1100,
       serviceStartDate: new Date('2025-11-05'),
       serviceEndDate: new Date('2032-11-05'),
@@ -92,8 +92,8 @@ export const useRevenueStore = create<RevenueStore>((set) => ({
     },
     {
       id: '8',
-      projectName: 'Tech Startup Campus - Controls',
-      customer: 'Tech Startup Campus',
+      projectName: 'TechVenture Campus - Controls',
+      customer: 'TechVenture Startup Campus',
       monthlyRevenue: 950,
       serviceStartDate: new Date('2025-06-18'),
       serviceEndDate: new Date('2030-06-18'),
@@ -103,8 +103,8 @@ export const useRevenueStore = create<RevenueStore>((set) => ({
     },
     {
       id: '9',
-      projectName: 'XYZ Distribution - Power Opt',
-      customer: 'XYZ Distribution',
+      projectName: 'Metro Distribution - Power Opt',
+      customer: 'Metro Distribution Services',
       monthlyRevenue: 750,
       serviceStartDate: new Date('2025-05-25'),
       serviceEndDate: new Date('2030-05-25'),
@@ -114,8 +114,8 @@ export const useRevenueStore = create<RevenueStore>((set) => ({
     },
     {
       id: '10',
-      projectName: 'City Office Complex - Lighting',
-      customer: 'City of Springfield',
+      projectName: 'Downtown Office Complex - Lighting',
+      customer: 'Downtown Office Towers LLC',
       monthlyRevenue: 2850,
       serviceStartDate: new Date('2018-03-01'),
       serviceEndDate: new Date('2028-03-01'),
@@ -125,8 +125,8 @@ export const useRevenueStore = create<RevenueStore>((set) => ({
     },
     {
       id: '11',
-      projectName: 'Manufacturing Facility - HVAC',
-      customer: 'Industrial Corp',
+      projectName: 'Apex Manufacturing - HVAC',
+      customer: 'Apex Industrial Corp',
       monthlyRevenue: 4200,
       serviceStartDate: new Date('2017-01-15'),
       serviceEndDate: new Date('2029-01-15'),
@@ -136,8 +136,8 @@ export const useRevenueStore = create<RevenueStore>((set) => ({
     },
     {
       id: '12',
-      projectName: 'Retail Plaza - Comprehensive',
-      customer: 'Plaza Development LLC',
+      projectName: 'Riverside Plaza - Comprehensive',
+      customer: 'Riverside Development LLC',
       monthlyRevenue: 3900,
       serviceStartDate: new Date('2019-06-01'),
       serviceEndDate: new Date('2031-06-01'),
@@ -158,14 +158,25 @@ function generateForecastData() {
     const month = new Date(startDate);
     month.setMonth(month.getMonth() + i);
     
-    // Add some growth trajectory
-    const growthFactor = 1 + (i * 0.015);
+    // More realistic growth with some volatility
+    // Base growth + seasonal variation + minor random fluctuations
+    const baseGrowth = 1 + (i * 0.012); // Slower base growth
+    const seasonalFactor = 1 + Math.sin(i * Math.PI / 6) * 0.08; // Seasonal variation
+    const contractChurn = i === 7 ? 0.88 : (i === 14 ? 0.92 : 1.0); // Contract endings at months 7 and 14
+    const newContractBoost = i === 10 ? 1.15 : (i === 18 ? 1.12 : 1.0); // New contracts
+    
+    const combinedFactor = baseGrowth * seasonalFactor * contractChurn * newContractBoost;
+    
+    // Add slight variation to each tier
+    const variationGuaranteed = 0.97 + Math.random() * 0.06; // ±3% variation
+    const variationHigh = 0.98 + Math.random() * 0.04;
+    const variationPotential = 0.99 + Math.random() * 0.02;
     
     data.push({
       month: month.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }),
-      guaranteedRevenue: Math.round(currentMRR * growthFactor),
-      highProbRevenue: Math.round(currentMRR * growthFactor * 1.15),
-      potentialRevenue: Math.round(currentMRR * growthFactor * 1.35),
+      guaranteedRevenue: Math.round(currentMRR * combinedFactor * variationGuaranteed),
+      highProbRevenue: Math.round(currentMRR * combinedFactor * 1.15 * variationHigh),
+      potentialRevenue: Math.round(currentMRR * combinedFactor * 1.35 * variationPotential),
     });
   }
 

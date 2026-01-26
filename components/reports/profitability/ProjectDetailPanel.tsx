@@ -132,8 +132,8 @@ export function ProjectDetailPanel({ opened, onClose, project }: ProjectDetailPa
               <Text size="sm" fw={600}>${maintenanceRevenue.toLocaleString()}</Text>
             </Group>
             <Group justify="apart">
-              <Text size="sm" c="dimmed">Est. 3rd Party Costs:</Text>
-              <Text size="sm" c="dimmed">-${thirdPartyCosts.toLocaleString()}</Text>
+              <Text size="sm" c="gray.7">Est. 3rd Party Costs:</Text>
+              <Text size="sm" c="gray.7">-${thirdPartyCosts.toLocaleString()}</Text>
             </Group>
             <Divider />
             <Group justify="apart">
@@ -157,29 +157,29 @@ export function ProjectDetailPanel({ opened, onClose, project }: ProjectDetailPa
             <Divider label="Project Timeline" labelPosition="center" />
             <Timeline active={5} bulletSize={24} lineWidth={2}>
               <Timeline.Item bullet={<IconCheck size={12} />} title="Contract Signed">
-                <Text c="dimmed" size="sm">
+                <Text c="gray.7" size="sm">
                   {new Date(project.completedDate.getTime() - 90 * 24 * 60 * 60 * 1000).toLocaleDateString()}
                 </Text>
               </Timeline.Item>
               <Timeline.Item bullet={<IconCheck size={12} />} title="50% Advance Received">
-                <Text c="dimmed" size="sm">
+                <Text c="gray.7" size="sm">
                   {new Date(project.completedDate.getTime() - 83 * 24 * 60 * 60 * 1000).toLocaleDateString()}
                   <br />
                   ${(amountFinanced / 2).toLocaleString(undefined, { maximumFractionDigits: 0 })}
                 </Text>
               </Timeline.Item>
               <Timeline.Item bullet={<IconCheck size={12} />} title="Equipment Delivered">
-                <Text c="dimmed" size="sm">
+                <Text c="gray.7" size="sm">
                   {new Date(project.completedDate.getTime() - 57 * 24 * 60 * 60 * 1000).toLocaleDateString()}
                 </Text>
               </Timeline.Item>
               <Timeline.Item bullet={<IconCheck size={12} />} title="Installation Complete">
-                <Text c="dimmed" size="sm">
+                <Text c="gray.7" size="sm">
                   {new Date(project.completedDate.getTime() - 7 * 24 * 60 * 60 * 1000).toLocaleDateString()}
                 </Text>
               </Timeline.Item>
               <Timeline.Item bullet={<IconCheck size={12} />} title="Final Payment">
-                <Text c="dimmed" size="sm">
+                <Text c="gray.7" size="sm">
                   {new Date(project.completedDate).toLocaleDateString()}
                   <br />
                   ${(amountFinanced / 2).toLocaleString(undefined, { maximumFractionDigits: 0 })}

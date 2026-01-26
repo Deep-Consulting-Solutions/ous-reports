@@ -64,11 +64,30 @@ export default function ProjectsPage() {
 
   const selectedProject = activeProjects.find(p => p.id === selectedProjectId);
 
+  const calculationLogic = `Total Active Projects = Count of all projects not yet completed
+
+On Schedule % = (Projects with "On Track" health / Total Active) × 100
+
+Delayed Count = Projects with "Delayed" health status
+Delayed = Current stage duration exceeds expected timeline by >5 days
+
+Blocked Count = Projects with "Blocked" health status
+Blocked = Unable to proceed to next stage due to external dependency
+
+Health Status Categories:
+• On Track: Meeting milestones, no issues
+• At Risk: Minor concerns, watching closely
+• Delayed: Behind schedule, action plan in place
+• Blocked: Cannot proceed, awaiting resolution
+
+Project Distribution by PM = Count of active projects per project manager`;
+
   return (
     <Container fluid>
       <PageHeader 
         title="Project Status & Execution Dashboard"
         description="Real-time operational tracking and issue management"
+        calculationLogic={calculationLogic}
         rightSection={
           <Group>
             <Button 
@@ -240,7 +259,7 @@ export default function ProjectsPage() {
             })}
           </Table.Tbody>
         </Table>
-        <Text size="xs" c="dimmed" mt="sm">Click any row to see detailed project information</Text>
+        <Text size="xs" c="gray.7" mt="sm">Click any row to see detailed project information</Text>
       </Paper>
 
       {/* Secondary Visualizations */}

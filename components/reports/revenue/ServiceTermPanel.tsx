@@ -30,16 +30,16 @@ export function ServiceTermPanel({ opened, onClose, contracts }: ServiceTermPane
           </Text>
         </Alert>
 
-        {/* ABC Manufacturing */}
+        {/* Acme Manufacturing */}
         <Paper p="md" withBorder>
           <Group justify="apart" mb="sm">
-            <Text fw={700}>ABC Manufacturing - LED Retrofit</Text>
+            <Text fw={700}>Acme Manufacturing - LED Retrofit</Text>
             <Badge color="green">High Renewal</Badge>
           </Group>
           <Stack gap="xs">
             <Group gap="xs">
               <IconBuildingFactory size={16} />
-              <Text size="sm"><strong>Customer:</strong> ABC Manufacturing</Text>
+              <Text size="sm"><strong>Customer:</strong> Acme Manufacturing Corp</Text>
             </Group>
             <Group justify="apart">
               <Text size="sm">Current Monthly Revenue:</Text>
@@ -63,16 +63,16 @@ export function ServiceTermPanel({ opened, onClose, contracts }: ServiceTermPane
           </Stack>
         </Paper>
 
-        {/* XYZ Warehouse */}
+        {/* Parkside Warehouse */}
         <Paper p="md" withBorder style={{ backgroundColor: 'var(--mantine-color-yellow-0)' }}>
           <Group justify="apart" mb="sm">
-            <Text fw={700}>XYZ Warehouse - HVAC Upgrade</Text>
+            <Text fw={700}>Parkside Logistics - HVAC Upgrade</Text>
             <Badge color="yellow">Medium Risk</Badge>
           </Group>
           <Stack gap="xs">
             <Group gap="xs">
               <IconBuildingFactory size={16} />
-              <Text size="sm"><strong>Customer:</strong> XYZ Warehouse</Text>
+              <Text size="sm"><strong>Customer:</strong> Parkside Logistics LLC</Text>
             </Group>
             <Group justify="apart">
               <Text size="sm">Current Monthly Revenue:</Text>

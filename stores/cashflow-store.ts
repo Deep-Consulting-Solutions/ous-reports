@@ -23,7 +23,7 @@ export const useCashFlowStore = create<CashFlowStore>((set) => ({
     },
     {
       id: 'inflow-2',
-      projectName: 'XYZ Warehouse',
+      projectName: 'Parkside Warehouse',
       type: 'Inflow',
       category: 'Final Payment',
       amount: 142500,
@@ -41,7 +41,7 @@ export const useCashFlowStore = create<CashFlowStore>((set) => ({
     },
     {
       id: 'inflow-4',
-      projectName: 'Various Projects',
+      projectName: 'Monthly Maintenance Revenue',
       type: 'Inflow',
       category: 'Maintenance',
       amount: 47800,
@@ -60,7 +60,7 @@ export const useCashFlowStore = create<CashFlowStore>((set) => ({
     },
     {
       id: 'inflow-6',
-      projectName: 'ABC Data Center',
+      projectName: 'Metro Data Center',
       type: 'Inflow',
       category: '50% Advance',
       amount: 212500,
@@ -69,10 +69,10 @@ export const useCashFlowStore = create<CashFlowStore>((set) => ({
     },
     {
       id: 'inflow-7',
-      projectName: 'Various Projects',
+      projectName: 'Monthly Maintenance Revenue',
       type: 'Inflow',
       category: 'Maintenance',
-      amount: 47800,
+      amount: 48200,
       expectedDate: new Date('2026-03-01'),
       status: 'Expected',
     },
@@ -88,7 +88,7 @@ export const useCashFlowStore = create<CashFlowStore>((set) => ({
     },
     {
       id: 'outflow-2',
-      projectName: 'ABC Data Center',
+      projectName: 'Metro Data Center',
       type: 'Outflow',
       category: 'Equipment',
       amount: 185000,
@@ -106,10 +106,10 @@ export const useCashFlowStore = create<CashFlowStore>((set) => ({
     },
     {
       id: 'outflow-4',
-      projectName: 'Operating Expenses',
+      projectName: 'Payroll & Operating Expenses',
       type: 'Outflow',
       category: 'Operating',
-      amount: 85000,
+      amount: 82300,
       expectedDate: new Date('2026-02-01'),
       status: 'Expected',
     },
@@ -125,7 +125,7 @@ export const useCashFlowStore = create<CashFlowStore>((set) => ({
     },
     {
       id: 'outflow-6',
-      projectName: 'Midwest Facility',
+      projectName: 'Midwest Hospital Expansion',
       type: 'Outflow',
       category: 'Equipment',
       amount: 95000,
@@ -134,10 +134,10 @@ export const useCashFlowStore = create<CashFlowStore>((set) => ({
     },
     {
       id: 'outflow-7',
-      projectName: 'Operating Expenses',
+      projectName: 'Payroll & Operating Expenses',
       type: 'Outflow',
       category: 'Operating',
-      amount: 85000,
+      amount: 83700,
       expectedDate: new Date('2026-03-01'),
       status: 'Expected',
     },

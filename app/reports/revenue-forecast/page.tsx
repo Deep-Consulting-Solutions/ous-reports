@@ -44,11 +44,26 @@ export default function RevenueForecastPage() {
 
   const COLORS = ['#228be6', '#82c91e'];
 
+  const calculationLogic = `Current MRR = Sum of all active Monthly Maintenance Revenue
+
+Annual ARR = Current MRR × 12
+
+Total Lifetime Value = Sum of (Monthly Revenue × Months Remaining) for all contracts
+
+24-Month Projection:
+• Guaranteed = Existing contracts MRR with realistic growth + seasonal variation
+• High Probability = Guaranteed + 15% from pipeline deals >70% probability
+• Potential = High Probability + 20% from all pipeline deals >30% probability
+
+Revenue by Term = Group contracts by years remaining, sum monthly revenue
+Contract churn events and new contract additions factored into projections`;
+
   return (
     <Container fluid>
       <PageHeader 
         title="Residual Revenue Forecasting"
         description="Model and forecast 2-20 year recurring revenue streams"
+        calculationLogic={calculationLogic}
       />
 
       <FilterBar
@@ -159,7 +174,7 @@ export default function RevenueForecastPage() {
               <Bar dataKey="revenue" fill="#51cf66" name="Monthly Revenue" />
             </BarChart>
           </ResponsiveContainer>
-          <Text size="xs" c="dimmed" mt="sm">Click "0-2 years" bar to see projects ending soon</Text>
+          <Text size="xs" c="gray.7" mt="sm">Click "0-2 years" bar to see projects ending soon</Text>
         </Paper>
 
         {/* Revenue Mix */}

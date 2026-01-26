@@ -74,7 +74,7 @@ export function ProjectDetailPanelOperational({ opened, onClose, project }: Proj
             </Group>
             <Group justify="apart">
               <Text fw={600}>Days in Stage:</Text>
-              <Text c={project.daysInStage > 30 ? 'red' : 'dimmed'}>{project.daysInStage} days</Text>
+              <Text c={project.daysInStage > 30 ? 'red' : 'gray.7'}>{project.daysInStage} days</Text>
             </Group>
             <Group justify="apart">
               <Text fw={600}>Next Milestone:</Text>
@@ -82,7 +82,7 @@ export function ProjectDetailPanelOperational({ opened, onClose, project }: Proj
             </Group>
             <Group justify="apart">
               <Text fw={600}>Milestone Date:</Text>
-              <Text c={new Date(project.nextMilestoneDate) < new Date() ? 'red' : 'dimmed'}>
+              <Text c={new Date(project.nextMilestoneDate) < new Date() ? 'red' : 'gray.7'}>
                 {new Date(project.nextMilestoneDate).toLocaleDateString()}
                 {new Date(project.nextMilestoneDate) < new Date() && ' (OVERDUE)'}
               </Text>
@@ -124,19 +124,19 @@ export function ProjectDetailPanelOperational({ opened, onClose, project }: Proj
             <Paper p="md" withBorder>
               <Timeline active={2} bulletSize={20} lineWidth={2}>
                 <Timeline.Item bullet={<IconCheck size={12} />} title="Notify customer of delay" color="green">
-                  <Text c="dimmed" size="sm">Completed 1/9 by David</Text>
+                  <Text c="gray.7" size="sm">Completed 1/9 by David</Text>
                 </Timeline.Item>
                 <Timeline.Item bullet={<IconCheck size={12} />} title="Negotiate extended installation window" color="green">
-                  <Text c="dimmed" size="sm">Completed 1/10 with contractor</Text>
+                  <Text c="gray.7" size="sm">Completed 1/10 with contractor</Text>
                 </Timeline.Item>
                 <Timeline.Item bullet={<IconClock size={12} />} title="Confirm new delivery date with vendor" color="yellow">
-                  <Text c="dimmed" size="sm">Pending, due 1/23</Text>
+                  <Text c="gray.7" size="sm">Pending, due 1/23</Text>
                 </Timeline.Item>
                 <Timeline.Item bullet={<IconClock size={12} />} title="Update investor on revised timeline" color="yellow">
-                  <Text c="dimmed" size="sm">Due 1/24</Text>
+                  <Text c="gray.7" size="sm">Due 1/24</Text>
                 </Timeline.Item>
                 <Timeline.Item bullet={<IconClock size={12} />} title="Reschedule contractor crew" color="yellow">
-                  <Text c="dimmed" size="sm">Due by 1/25</Text>
+                  <Text c="gray.7" size="sm">Due by 1/25</Text>
                 </Timeline.Item>
               </Timeline>
             </Paper>

@@ -57,11 +57,34 @@ export default function PipelinePage() {
     isStuck: o.daysInStage > (avgDaysInStage[o.stage] || 20) * 2,
   }));
 
+  const calculationLogic = `Gross Pipeline = Sum of all opportunity values (unadjusted)
+
+Weighted Pipeline = Sum of (Opportunity Value × Stage Probability)
+Stage Probabilities:
+• Lead: 10%
+• Proposal Dev: 30%
+• Proposal Sent: 50%
+• MOU: 70%
+• Contract Signed: 90%
+
+Average Deal Size = Gross Pipeline / Number of Opportunities
+
+Pipeline Funnel = Count and value of opportunities at each stage
+Weighted Value shows realistic expected revenue
+
+Margin Profile = Distribution of deals by expected margin:
+• High: 25-35% margin
+• Medium: 15-24% margin
+• Low: 5-14% margin
+
+Stuck Deals = Opportunities with >2× average days in stage for that stage`;
+
   return (
     <Container fluid>
       <PageHeader 
         title="Sales Pipeline Quality Dashboard"
         description="Weighted pipeline value and conversion analysis"
+        calculationLogic={calculationLogic}
       />
 
       <FilterBar
@@ -88,10 +111,12 @@ export default function PipelinePage() {
               label="Owner"
               placeholder="All owners"
               data={[
-                { value: 'mike-e', label: 'Mike Erickson' },
+                { value: 'sarah', label: 'Sarah Chen' },
                 { value: 'david', label: 'David Thurnau' },
-                { value: 'mindy', label: 'Mindy' },
-                { value: 'jenna', label: 'Jenna' },
+                { value: 'robert', label: 'Robert Kim' },
+                { value: 'jenna', label: 'Jenna Rodriguez' },
+                { value: 'marcus', label: 'Marcus Williams' },
+                { value: 'jennifer', label: 'Jennifer Lopez' },
               ]}
               style={{ minWidth: 200 }}
             />
@@ -141,7 +166,7 @@ export default function PipelinePage() {
             <Bar dataKey="weightedValue" fill="#51cf66" name="Weighted Value ($K)" />
           </BarChart>
         </ResponsiveContainer>
-        <Text size="xs" c="dimmed" mt="sm">
+        <Text size="xs" c="gray.7" mt="sm">
           Each stage shows opportunity count, gross value, and probability-weighted value
         </Text>
       </Paper>
@@ -184,7 +209,7 @@ export default function PipelinePage() {
               <Scatter data={scatterData} fill="#228be6" />
             </ScatterChart>
           </ResponsiveContainer>
-          <Text size="xs" c="dimmed" mt="sm">Red dots are stuck deals (&gt;2x avg time). Click chart to see details.</Text>
+          <Text size="xs" c="gray.7" mt="sm">Red dots are stuck deals (&gt;2x avg time). Click chart to see details.</Text>
         </Paper>
       </SimpleGrid>
 

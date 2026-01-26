@@ -29,14 +29,14 @@ export function KPICard({ title, value, subtitle, trend, icon, onClick }: KPICar
     >
       <Stack gap="xs">
         <Group justify="space-between">
-          <Text size="sm" c="dimmed" fw={500}>{title}</Text>
+          <Text size="sm" c="gray.7" fw={500}>{title}</Text>
           {icon && <div style={{ color: 'var(--mantine-color-blue-6)' }}>{icon}</div>}
         </Group>
         
         <Text size="xl" fw={700}>{value}</Text>
         
         {subtitle && (
-          <Text size="xs" c="dimmed">{subtitle}</Text>
+          <Text size="xs" c="gray.6">{subtitle}</Text>
         )}
         
         {trend && (

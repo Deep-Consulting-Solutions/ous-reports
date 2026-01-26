@@ -37,11 +37,30 @@ export default function CashFlowPage() {
     { name: 'Ending Position', start: netPosition, inflow: 0, outflow: 0 },
   ];
 
+  const calculationLogic = `Current Cash Position = Bank balance as of today
+
+Capital Deployed = Sum of all project capital not yet recovered from investors
+
+Expected Inflows (30d) = Sum of:
+• 50% Advance payments due within 30 days
+• Final Payments due within 30 days
+• Monthly Maintenance Revenue
+
+Expected Outflows (30d) = Sum of:
+• Contractor Payments due within 30 days
+• Equipment Purchases due within 30 days
+• Operating Expenses (payroll, rent, etc.)
+
+Net Position (30d) = Current Cash + Inflows - Outflows
+
+Waterfall Chart = Cumulative cash flow showing starting position → inflow categories → outflow categories → ending position`;
+
   return (
     <Container fluid>
       <PageHeader 
         title="Cash Flow Forecasting"
         description="Predict cash needs and investor payment timing"
+        calculationLogic={calculationLogic}
       />
 
       <FilterBar

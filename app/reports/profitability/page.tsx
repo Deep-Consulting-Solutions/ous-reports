@@ -54,12 +54,12 @@ export default function ProfitabilityPage() {
     value,
   }));
 
-  // Margin trend (quarterly)
+  // Margin trend (quarterly) - realistic with some variation
   const marginTrend = [
-    { quarter: 'Q1 2025', margin: 22.0 },
-    { quarter: 'Q2 2025', margin: 24.5 },
-    { quarter: 'Q3 2025', margin: 26.8 },
-    { quarter: 'Q4 2025', margin: 28.2 },
+    { quarter: 'Q1 2025', margin: 22.3 },
+    { quarter: 'Q2 2025', margin: 23.8 },
+    { quarter: 'Q3 2025', margin: 27.1 },
+    { quarter: 'Q4 2025', margin: 27.8 },
   ];
 
   // Top 5 projects by profitability
@@ -76,11 +76,22 @@ export default function ProfitabilityPage() {
 
   const selectedProject = projects.find(p => p.id === selectedProjectId);
 
+  const calculationLogic = `Total Upfront Margin = Sum of (Project Value - Equipment Cost - Installation Cost) for all projects
+
+Margin % = (Upfront Margin / Project Value) × 100
+
+Lifetime Value = Upfront Margin + (Monthly Maintenance Revenue × Service Term Months)
+
+Average Project Size = Total Project Value / Number of Projects
+
+Technology Revenue = Sum of Project Values for each technology type`;
+
   return (
     <Container fluid>
       <PageHeader 
         title="Project Profitability Dashboard"
         description="Track upfront margins and lifetime value across all OUS projects"
+        calculationLogic={calculationLogic}
       />
 
       <FilterBar
@@ -145,7 +156,7 @@ export default function ProfitabilityPage() {
             <Bar dataKey="lifetimeValue" stackId="a" fill={COLORS.lifetimeValue} name="Maintenance Value" />
           </BarChart>
         </ResponsiveContainer>
-        <Text size="xs" c="dimmed" mt="sm">Click on any project bar to see detailed breakdown</Text>
+        <Text size="xs" c="gray.7" mt="sm">Click on any project bar to see detailed breakdown</Text>
       </Paper>
 
       {/* Secondary Visualizations */}
